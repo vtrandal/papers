@@ -134,7 +134,7 @@ def plain_text(fragment):
 
 
 class Converter:
-    def __init__(self, tex, pdf_name):
+    def __init__(self, tex, pdf_name, version_def=""):
         self.pdf_name = pdf_name
         tex = strip_comments(tex)
         preamble, sep, rest = tex.partition("\\begin{document}")
@@ -147,6 +147,14 @@ class Converter:
         for m in re.finditer(r"\\newcommand\{\\([a-zA-Z]+)\}(?:\[(\d)\])?", preamble):
             body, _ = read_group(preamble, m.end())
             self.macros[m.group(1)] = (int(m.group(2) or 0), body)
+        # gitversion.def, written by the build, overrides \docversion and \docdate
+        version_def = strip_comments(version_def)
+        for m in re.finditer(r"\\renewcommand\{\\([a-zA-Z]+)\}", version_def):
+            body, _ = read_group(version_def, m.end())
+            self.macros[m.group(1)] = (0, body)
+        if self.macros.get("docdate", (0, ""))[1].strip() == "\\today":
+            today = datetime.date.today()
+            self.macros["docdate"] = (0, f"{today:%B} {today.day}, {today.year}")
         m = re.search(r"pdfauthor=\{([^}]*)\}", preamble)
         self.author = m.group(1) if m else ""
 
@@ -448,13 +456,14 @@ class Converter:
             return self.inline(self.macros[name][1]).strip() if name in self.macros else ""
 
         title, subtitle, date = macro("doctitle"), macro("docsubtitle"), macro("docdate")
+        version = macro("docversion")
         full_title = f"{title}: {subtitle}" if subtitle else title
         try:
             iso = datetime.datetime.strptime(plain_text(date), "%B %d, %Y").date().isoformat()
             date_html = f'<time datetime="{iso}">{date}</time>'
         except ValueError:
             date_html = date
-        byline = " \u00b7 ".join(x for x in (html.escape(self.author), date_html) if x)
+        byline = " \u00b7 ".join(x for x in (html.escape(self.author), version, date_html) if x)
         first_sentence = re.split(r"(?<=[.!?])\s", plain_text(abstract), maxsplit=1)[0]
         pdf = html.escape(self.pdf_name)
 
@@ -498,7 +507,9 @@ def main():
     args = ap.parse_args()
     out = args.output or args.tex.with_suffix(".html")
     try:
-        page = Converter(args.tex.read_text(encoding="utf-8"), args.tex.with_suffix(".pdf").name).convert()
+        def_file = args.tex.parent / "gitversion.def"
+        version_def = def_file.read_text(encoding="utf-8") if def_file.exists() else ""
+        page = Converter(args.tex.read_text(encoding="utf-8"), args.tex.with_suffix(".pdf").name, version_def).convert()
     except ConversionError as e:
         sys.exit(f"tex2html: {e}")
     out.write_text(page, encoding="utf-8")

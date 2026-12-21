@@ -21,7 +21,12 @@
 \newcommand{\doctitle}{The Remnant of Jacob}
 \newcommand{\docsubtitle}{God's Promises to Israel and His Mercy to the World}
 
-\newcommand{\docdate}{December 20, 2026}
+% Version and date come from git: the build writes gitversion.def with
+% \renewcommand lines (see .github/workflows/build.yml). Without that
+% file, a local build shows "draft" and the date of the build.
+\newcommand{\docversion}{draft}
+\newcommand{\docdate}{\today}
+\InputIfFileExists{gitversion.def}{}{}
 \newcommand{\LORD}{{\upshape\textsc{Lord}}}
 
 \hypersetup{pdftitle={\doctitle: \docsubtitle},pdfauthor={Vincent Randal}}
@@ -30,7 +35,7 @@
 \fancyhf{}
 \fancyhead[L]{Randal, V.}
 \fancyhead[R]{\doctitle}
-
+\fancyfoot[L]{\docversion}
 \fancyfoot[C]{\thepage}
 \fancyfoot[R]{\docdate}
 \renewcommand{\headrulewidth}{0pt}
@@ -54,7 +59,7 @@
 \vspace{0.5in}
 {\large Vincent Randal\par}
 \vspace{0.15in}
-{\docdate\par}
+{\docversion\quad\textbullet\quad \docdate\par}
 \vspace{0.6in}
 \begin{minipage}{0.82\textwidth}
 \small

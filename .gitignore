@@ -1,0 +1,11 @@
+# Written by the build from git; never committed
+gitversion.def
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
