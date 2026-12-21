@@ -356,10 +356,6 @@ class Converter:
             self.tabular(inner)
         elif env == "description":
             self.description(inner)
-        elif env in ("itemize", "enumerate"):
-            tag = "ul" if env == "itemize" else "ol"
-            items = [self.inline(it).strip() for it in re.split(r"\\item(?![a-zA-Z])", inner)[1:]]
-            self.out.append(f"<{tag}>\n" + "\n".join(f"<li>{it}</li>" for it in items) + f"\n</{tag}>")
         elif env == "thebibliography":
             self.bibliography(inner)
         else:
