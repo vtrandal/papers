@@ -59,8 +59,9 @@ h2, h3 { scroll-margin-top: 1rem; }
 p { margin: 0 0 1rem; }
 blockquote {
   margin: 1rem 0; padding: 0 0 0 1rem; border-left: 3px solid var(--rule);
-  font-style: italic; color: var(--soft);
+  color: var(--soft);
 }
+blockquote.italic { font-style: italic; }
 blockquote p:last-child { margin-bottom: 0; }
 .vref { font-style: normal; }
 .sc { font-variant-caps: small-caps; font-style: normal; letter-spacing: 0.02em; }
@@ -68,6 +69,10 @@ blockquote p:last-child { margin-bottom: 0; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; line-height: 1.4; }
 th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.9rem 0.4rem 0; }
 thead th { border-bottom: 1px solid var(--fg); }
+.center { text-align: center; }
+.nw { white-space: nowrap; }
+article > ul, article > ol { padding-left: 1.4rem; }
+article > ul li, article > ol li { margin: 0.4rem 0; }
 dt { font-weight: bold; margin-top: 0.9rem; }
 dd { margin: 0 0 0 1.25rem; }
 ol.refs { list-style: none; padding: 0; counter-reset: ref; }
@@ -81,17 +86,23 @@ ol.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0;
 """.strip()
 
 # Font and layout switches that mean nothing on a reflowing page.
-IGNORED = {"upshape", "small", "RaggedRight", "centering", "noindent"}
+IGNORED = {"upshape", "small", "RaggedRight", "raggedright", "centering", "noindent"}
 
 BLOCK_RE = re.compile(
     r"""
       (?P<blank>\n[ \t]*\n\s*)
     | \\begin\{(?P<begin>[a-zA-Z*]+)\}
-    | \\(?P<head>section\*?|subsection|paragraph)(?=\s*\{)
-    | \\(?P<cmd>appendix|label|addcontentsline|tableofcontents|newpage|renewcommand)(?![a-zA-Z])
+    | \\(?P<head>section\*?|subsection\*?|paragraph)(?=\s*\{)
+    | \\(?P<cmd>appendix|label|addcontentsline|tableofcontents|newpage|clearpage
+               |thispagestyle|setlength|renewcommand)(?![a-zA-Z])
     """,
     re.X,
 )
+
+
+# Words joined by a LaTeX tie (~). Charter draws the no-break space wider than
+# an ordinary one, so tied words get a normal space inside a no-wrap span.
+TIE_RE = re.compile("[^\\s<>]+(?:\u00a0[^\\s<>]+)+")
 
 
 class ConversionError(Exception):
@@ -147,6 +158,12 @@ class Converter:
         for m in re.finditer(r"\\newcommand\{\\([a-zA-Z]+)\}(?:\[(\d)\])?", preamble):
             body, _ = read_group(preamble, m.end())
             self.macros[m.group(1)] = (int(m.group(2) or 0), body)
+        # \newenvironment{name}{...\begin{quote}...}{...}: a quotation block, italic or not
+        self.quote_envs = {"quote": False}
+        for m in re.finditer(r"\\newenvironment\{([a-zA-Z]+)\}", preamble):
+            begin, _ = read_group(preamble, m.end())
+            if "\\begin{quote}" in begin:
+                self.quote_envs[m.group(1)] = "\\itshape" in begin
         # gitversion.def, written by the build, overrides \docversion and \docdate
         version_def = strip_comments(version_def)
         for m in re.finditer(r"\\renewcommand\{\\([a-zA-Z]+)\}", version_def):
@@ -185,6 +202,12 @@ class Converter:
                     i = self.command(name, s, i, out)
                 elif name.isspace():
                     out.append(" ")
+                elif name == "\\":  # forced line break, with optional [extra space]
+                    if i < n and s[i] == "[":
+                        _, i = read_group(s, i, "[", "]")
+                    while i < n and s[i].isspace():
+                        i += 1
+                    out.append("<br>")
                 elif name in "&%#_$":
                     out.append(html.escape(name))
                 else:
@@ -222,7 +245,7 @@ class Converter:
             else:
                 out.append(html.escape(c, quote=False))
                 i += 1
-        return "".join(out)
+        return TIE_RE.sub(lambda m: '<span class="nw">' + m.group(0).replace("\u00a0", " ") + "</span>", "".join(out))
 
     def command(self, name, s, i, out):
         wrap = {"emph": "em", "textit": "em", "textbf": "strong"}
@@ -232,6 +255,9 @@ class Converter:
         elif name == "textsc":
             arg, i = read_group(s, i)
             out.append(f'<span class="sc">{self.inline(arg)}</span>')
+        elif name == "textgreek":
+            arg, i = read_group(s, i)
+            out.append(f'<span lang="el">{self.inline(arg)}</span>')
         elif name == "vref":
             arg, i = read_group(s, i)
             out.append(f'<span class="vref">({self.inline(arg)})</span>')
@@ -271,6 +297,8 @@ class Converter:
         ident = self.make_id(title_html)
         if kind == "section*":
             level, number = 1, ""
+        elif kind == "subsection*":
+            level, number = 2, ""
         elif kind == "section":
             self.sec, self.sub = self.sec + 1, 0
             level, number = 1, self.sec_number()
@@ -289,8 +317,8 @@ class Converter:
     def paragraphs(self, tex):
         return [f"<p>{self.inline(p).strip()}</p>" for p in re.split(r"\n[ \t]*\n", tex) if p.strip()]
 
-    def blocks(self, s):
-        para, lead = [], ""
+    def blocks(self, s, lead=""):
+        para = []
 
         def flush():
             nonlocal para, lead
@@ -340,6 +368,13 @@ class Converter:
                         _, pos = read_group(s, pos)
                     if self.last_heading and self.last_heading not in self.toc:
                         self.toc.append(self.last_heading)
+                elif cmd in ("newpage", "clearpage"):
+                    flush()
+                elif cmd == "thispagestyle":
+                    _, pos = read_group(s, pos)
+                elif cmd == "setlength":
+                    for _ in range(2):
+                        _, pos = read_group(s, pos)
                 elif cmd == "renewcommand":
                     what, pos = read_group(s, pos)
                     _, pos = read_group(s, pos)
@@ -348,10 +383,16 @@ class Converter:
         flush()
 
     def environment(self, env, inner):
-        if env in ("kjv", "quote"):
-            self.out.append("<blockquote>\n" + "\n".join(self.paragraphs(inner)) + "\n</blockquote>")
+        if env in self.quote_envs:
+            tag = '<blockquote class="italic">' if self.quote_envs[env] else "<blockquote>"
+            self.out.append(tag + "\n" + "\n".join(self.paragraphs(inner)) + "\n</blockquote>")
         elif env == "center":
-            self.blocks(inner)
+            if "\\begin{tabular}" in inner:
+                self.blocks(inner)
+            else:
+                self.out += [p.replace("<p>", '<p class="center">', 1) for p in self.paragraphs(inner)]
+        elif env in ("itemize", "enumerate"):
+            self.item_list(env, inner)
         elif env == "tabular":
             self.tabular(inner)
         elif env == "description":
@@ -379,6 +420,14 @@ class Converter:
             + (f"<thead>\n{rows(head, 'th')}\n</thead>\n" if head else "")
             + f"<tbody>\n{rows(body, 'td')}\n</tbody>\n</table></div>"
         )
+
+    def item_list(self, env, inner):
+        if inner.lstrip().startswith("["):
+            _, i = read_group(inner, 0, "[", "]")
+            inner = inner[i:]
+        tag = "ul" if env == "itemize" else "ol"
+        items = [f"<li>{self.inline(item).strip()}</li>" for item in re.split(r"\\item(?![a-zA-Z])", inner)[1:]]
+        self.out.append(f"<{tag}>\n" + "\n".join(items) + f"\n</{tag}>")
 
     def description(self, inner):
         if inner.lstrip().startswith("["):
@@ -441,22 +490,33 @@ class Converter:
 
     def convert(self):
         body = self.body
-        abstract = ""
+        abstract, cover = [], []
         m = re.search(r"\\begin\{titlepage\}(.*?)\\end\{titlepage\}", body, re.S)
         if m:
+            front, _, _ = m.group(1).partition("\\begin{minipage}")
+            # the cover's lines, top to bottom: title, [subtitle], author, date
+            for line in re.findall(r"\{((?:[^{}]|\{[^{}]*\})*)\\par\}", front):
+                cover.append(re.sub(r"^(\s*\\(LARGE|Large|large|bfseries)(?![a-zA-Z]))+", "", line))
             a = re.search(r"\\textbf\{Abstract\.\}(.*?)\\end\{minipage\}", m.group(1), re.S)
             if a:
-                abstract = self.inline(a.group(1)).strip()
+                saved, self.out = self.out, []
+                self.blocks(a.group(1), lead="<strong>Abstract.</strong> ")
+                abstract, self.out = self.out, saved
             body = body[:m.start()] + body[m.end():]
 
         self.blocks(body)
         content = self.resolve("\n\n".join(self.out))
 
-        def macro(name):
-            return self.inline(self.macros[name][1]).strip() if name in self.macros else ""
+        def macro(name, fallback=""):
+            """A preamble macro's text, or else a line of the cover."""
+            return self.inline(self.macros[name][1] if name in self.macros else fallback).strip()
 
-        title, subtitle, date = macro("doctitle"), macro("docsubtitle"), macro("docdate")
+        title = macro("doctitle", cover[0] if cover else "")
+        subtitle = macro("docsubtitle", cover[1] if len(cover) >= 4 else "")
+        date = macro("docdate", cover[-1] if len(cover) >= 2 else "")
         version = macro("docversion")
+        if not self.author and len(cover) >= 3:
+            self.author = plain_text(self.inline(cover[-2]).strip())
         full_title = f"{title}: {subtitle}" if subtitle else title
         try:
             iso = datetime.datetime.strptime(plain_text(date), "%B %d, %Y").date().isoformat()
@@ -464,7 +524,8 @@ class Converter:
         except ValueError:
             date_html = date
         byline = " \u00b7 ".join(x for x in (html.escape(self.author), version, date_html) if x)
-        first_sentence = re.split(r"(?<=[.!?])\s", plain_text(abstract), maxsplit=1)[0]
+        opening = plain_text(abstract[0]).removeprefix("Abstract. ") if abstract else ""
+        first_sentence = re.split(r"(?<=[.!?])\s", opening, maxsplit=1)[0]
         pdf = html.escape(self.pdf_name)
 
         head = [
@@ -496,7 +557,7 @@ class Converter:
             "</header>",
         ]
         if abstract:
-            head.append(f'<section class="abstract">\n<p><strong>Abstract.</strong> {abstract}</p>\n</section>')
+            head.append('<section class="abstract">\n' + self.resolve("\n".join(abstract)) + "\n</section>")
         return "\n".join(head) + "\n\n" + self.toc_html() + "\n\n" + content + "\n\n</article>\n</main>\n</body>\n</html>\n"
 
 
