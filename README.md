@@ -16,7 +16,7 @@ God's promises to Israel belong to Israel's remnant, the seed of Jacob saved aft
 - [Read the PDF](Prophecy-Fulfilled-or-Mystery-Revealed.pdf)
 - [LaTeX source](Prophecy-Fulfilled-or-Mystery-Revealed.tex)
 
-A person is saved by believing the specific promise God made to him, so a believer has to know which promise God made to him. Scripture tells him by separating prophecy, which was foretold and is fulfilled, from the mystery, which was kept secret and is revealed through Paul. Christ came to Israel to fulfill the promises God made to Israel, Israel rejected their risen Lord, and through that unbelief God revealed the mystery to Paul. This short paper asks the title's question of the promises to Israel, the promises to the body of Christ, and the promise God makes today. Scripture is quoted from the King James Version.
+A person is saved by believing the specific promise God made to him, so a believer has to know which promise God made to him. Scripture tells him by separating prophecy, which was foretold and is fulfilled, from the mystery, which was kept secret and is revealed through Paul. Christ came in fulfillment of the promises God made to Israel, Israel's leaders rejected their risen Lord in the book of Acts, and after that God revealed to Paul the mystery he had purposed before the world began. This short paper asks the title's question of the promises to Israel, the promises to the body of Christ, and the promise God makes today. Scripture is quoted from the King James Version.
 
 ## Prophecy Fulfilled or Mystery Revealed? The Full Proof: Salvation by Grace through Faith in the Word of God, from Genesis until the Fulness of the Gentiles
 
