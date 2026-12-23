@@ -10,16 +10,24 @@ Published papers by Vincent Randal.
 
 God's promises to Israel belong to Israel's remnant, the seed of Jacob saved after the fulness of the Gentiles, and the body of Christ receives God's mercy, not Israel's promises. Appendices address the prosperity gospel and the Lord's words "Moses wrote of me." Scripture is quoted from the King James Version.
 
-## Prophecy vs Mystery: Salvation by Grace through Faith in the Word of God, from Genesis until the Fulness of the Gentiles
+## Prophecy Fulfilled or Mystery Revealed?
 
-- [Read online](Prophecy-vs-Mystery.html) (best for phones and for listening)
-- [Read the PDF](Prophecy-vs-Mystery.pdf)
-- [LaTeX source](Prophecy-vs-Mystery.tex)
+- [Read online](Prophecy-Fulfilled-or-Mystery-Revealed.html) (best for phones and for listening)
+- [Read the PDF](Prophecy-Fulfilled-or-Mystery-Revealed.pdf)
+- [LaTeX source](Prophecy-Fulfilled-or-Mystery-Revealed.tex)
 
-Scripture's own division of the Bible is not Old Testament versus New Testament but prophecy, that which God spoke by his prophets since the world began, versus mystery, that which was kept secret until God revealed it through Paul. On both sides a person is saved by believing the specific promise God made to him. The paper proves the nine claims of its abstract from the King James Version.
+A person is saved by believing the specific promise God made to him, so a believer has to know which promise God made to him. Scripture tells him by separating prophecy, which was foretold and is fulfilled, from the mystery, which was kept secret and is revealed through Paul. Christ came in fulfillment of the promises God made to Israel, Israel's leaders rejected their risen Lord in the book of Acts, and after that God revealed to Paul the mystery he had purposed before the world began. This short paper asks the title's question of the promises to Israel, the promises to the body of Christ, and the promise God makes today. Scripture is quoted from the King James Version.
+
+## Prophecy Fulfilled or Mystery Revealed? The Full Proof: Salvation by Grace through Faith in the Word of God, from Genesis until the Fulness of the Gentiles
+
+- [Read online](Prophecy-Fulfilled-or-Mystery-Revealed-Full-Proof.html) (best for phones and for listening)
+- [Read the PDF](Prophecy-Fulfilled-or-Mystery-Revealed-Full-Proof.pdf)
+- [LaTeX source](Prophecy-Fulfilled-or-Mystery-Revealed-Full-Proof.tex)
+
+The longer paper of the same title. It proves the ten claims of its abstract one at a time from the King James Version, shows from the Greek text and the major English translations how the words "the gospel" lead a reader to assume one gospel, answers the verses raised against the division between prophecy and the mystery, and lists the literal promises to Israel and to the body of Christ.
 
 ## Rebuilding the online editions
 
 Each HTML page is generated from its paper's LaTeX source. After editing a paper, run the converter on it, for example:
 
-    python3 tools/tex2html.py Prophecy-vs-Mystery.tex
+    python3 tools/tex2html.py Prophecy-Fulfilled-or-Mystery-Revealed.tex
