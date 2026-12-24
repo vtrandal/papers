@@ -492,6 +492,10 @@ class Converter:
         body = self.body
         abstract, cover = [], []
         m = re.search(r"\\begin\{titlepage\}(.*?)\\end\{titlepage\}", body, re.S)
+        if not m:
+            # a one-page paper has no title page: its cover is the first
+            # center block, when that block holds the title
+            m = re.search(r"\\begin\{center\}((?:(?!\\end\{center\}).)*\\doctitle.*?)\\end\{center\}", body, re.S)
         if m:
             front, _, _ = m.group(1).partition("\\begin{minipage}")
             # the cover's lines, top to bottom: title, [subtitle], author, date
