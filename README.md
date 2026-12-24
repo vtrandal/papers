@@ -26,6 +26,15 @@ A person is saved by believing the specific promise God made to him, so a believ
 
 The longer paper of the same title. It proves the ten claims of its abstract one at a time from the King James Version, shows from the Greek text and the major English translations how the words "the gospel" lead a reader to assume one gospel, answers the verses raised against the division between prophecy and the mystery, and lists the literal promises to Israel and to the body of Christ.
 
+## Faith Comes by Hearing: And Hearing by the Word of God
+
+- [Read online](Faith-Comes-by-Hearing.html) (best for phones and for listening)
+- [Read the PDF](Faith-Comes-by-Hearing.pdf)
+- [LaTeX source](Faith-Comes-by-Hearing.tex)
+- [The Scripture behind each reference](Faith-Comes-by-Hearing-Scripture.html) ([PDF](Faith-Comes-by-Hearing-Scripture.pdf), [LaTeX source](Faith-Comes-by-Hearing-Scripture.tex))
+
+A one-page paper told in fragments of the King James Version, joined by as few words of the author's own as possible. It tells the story of Prophecy Fulfilled or Mystery Revealed? in one paragraph: faith in what God has said, the Saviour promised to Israel, the mystery revealed to Paul, the new covenant still waiting for the remnant of Jacob, and the promise God makes to us today. Each numbered reference links to the companion page, which gives every verse behind that reference word for word.
+
 ## Rebuilding the online editions
 
 Each HTML page is generated from its paper's LaTeX source. After editing a paper, run the converter on it, for example:

@@ -261,6 +261,10 @@ class Converter:
         elif name == "vref":
             arg, i = read_group(s, i)
             out.append(f'<span class="vref">({self.inline(arg)})</span>')
+        elif name == "href":
+            url, i = read_group(s, i)
+            arg, i = read_group(s, i)
+            out.append(f'<a href="{html.escape(url.strip().replace(chr(92) + "#", "#"))}">{self.inline(arg)}</a>')
         elif name == "ldots":
             out.append("\u2026")
         elif name == "cite":
