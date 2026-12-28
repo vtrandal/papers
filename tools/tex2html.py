@@ -97,6 +97,7 @@ dd { margin: 0 0 0 1.25rem; }
 ol.refs { list-style: none; padding: 0; counter-reset: ref; }
 ol.refs li { counter-increment: ref; position: relative; padding-left: 2.4rem; margin-bottom: 0.6rem; scroll-margin-top: 1rem; }
 ol.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0; }
+.dmath { display: block; text-align: center; margin: 0.6rem 0; }
 @media print {
   body { font-size: 11pt; background: #fff; color: #000; }
   main { max-width: none; padding: 0; }
@@ -163,6 +164,40 @@ def read_group(s, i, open_ch="{", close_ch="}"):
 
 def plain_text(fragment):
     return html.unescape(re.sub(r"<[^>]+>", "", fragment))
+
+
+def math_html(m):
+    """Render the simple mathematics these papers use: letters in italic,
+    \\mathbf{} in bold upright, primes, superscripts and the minus sign.
+    Anything else stops the conversion rather than being dropped."""
+    m = re.sub(r"\\mathbf\{([A-Za-z0-9]+)\}", lambda g: "\x01" + g.group(1) + "\x02", m.strip())
+    if "\\" in m or "{" in m:
+        raise ConversionError(f"unsupported mathematics: {m!r}")
+    out, bold = [], False
+    i = 0
+    while i < len(m):
+        c = m[i]
+        if c == "\x01":
+            bold = True; out.append("<strong>")
+        elif c == "\x02":
+            bold = False; out.append("</strong>")
+        elif c == "^" and i + 1 < len(m):
+            i += 1
+            out.append(f"<sup>{'<i>' + m[i] + '</i>' if m[i].isalpha() else html.escape(m[i])}</sup>")
+        elif c == "'":
+            out.append("\u2032")
+        elif c == "-":
+            out.append(" \u2212 ")
+        elif c == "=":
+            out.append(" = ")
+        elif c.isalpha() and not bold:
+            out.append(f"<i>{c}</i>")
+        elif c.isspace():
+            pass
+        else:
+            out.append(html.escape(c))
+        i += 1
+    return "".join(out).replace("  ", " ")
 
 
 class Converter:
@@ -279,6 +314,18 @@ class Converter:
             elif c == "'":
                 out.append("\u2019")
                 i += 1
+            elif s.startswith("$$", i):  # displayed equation
+                stop = s.find("$$", i + 2)
+                if stop < 0:
+                    raise ConversionError(f"unclosed $$ near: {s[i:i + 60]!r}")
+                out.append(f'<span class="dmath">{math_html(s[i + 2:stop])}</span>')
+                i = stop + 2
+            elif c == "$":  # inline mathematics
+                stop = s.find("$", i + 1)
+                if stop < 0:
+                    raise ConversionError(f"unclosed $ near: {s[i:i + 60]!r}")
+                out.append(math_html(s[i + 1:stop]))
+                i = stop + 1
             elif c.isspace():
                 while i < n and s[i].isspace():
                     i += 1
@@ -291,7 +338,7 @@ class Converter:
         return TIE_RE.sub(lambda m: '<span class="nw">' + m.group(0).replace("\u00a0", " ") + "</span>", "".join(out))
 
     def command(self, name, s, i, out):
-        wrap = {"emph": "em", "textit": "em", "textbf": "strong", "underline": "u"}
+        wrap = {"emph": "em", "textit": "em", "textbf": "strong", "underline": "u", "texttt": "code"}
         if name in wrap:
             arg, i = read_group(s, i)
             out.append(f"<{wrap[name]}>{self.inline(arg)}</{wrap[name]}>")
