@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Macro Factory as a Structural Workaround for Capability Uplift Mitigation: Replacing Model Initiative with Stored Rationale and Withheld Tests</title>
+<meta name="author" content="Vincent Randal">
+<meta name="description" content="Practitioners report that commercial AI models in late 2026 stopped raising the level of technical work above the level a user shows, and a companion paper attributes this to deliberate capability uplift mitigation by vendors.">
+<link rel="alternate" type="application/pdf" href="The-Macro-Factory-as-a-Structural-Workaround-for-Capability-Uplift-Mitigation.pdf">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #fdfcf9; --fg: #1c1b19; --soft: #3a3732; --muted: #6b665e;
+  --rule: #dcd7cd; --link: #1d4ed8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a; --fg: #e6e3dc; --soft: #cfcbc2; --muted: #9a958b;
+    --rule: #34353a; --link: #8ab4ff;
+  }
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 1.125rem/1.6 Charter, "Bitstream Charter", "Iowan Old Style",
+        "Palatino Linotype", Georgia, serif;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+header { text-align: center; margin-bottom: 2rem; }
+h1 { font-size: 2rem; line-height: 1.15; margin: 1.5rem 0 0.5rem; text-wrap: balance; }
+.subtitle { font-size: 1.3rem; line-height: 1.3; margin: 0 0 1.25rem; color: var(--soft); text-wrap: balance; }
+.byline, .formats { margin: 0.2rem 0; color: var(--muted); font-size: 1rem; }
+.abstract { border-block: 1px solid var(--rule); padding: 1rem 0 0; font-size: 1rem; }
+nav.toc { margin: 2rem 0 3rem; font-size: 1rem; }
+nav.toc h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; }
+nav.toc ol ol { padding-left: 1.5rem; }
+nav.toc li { margin: 0.3rem 0; }
+nav.toc a { text-decoration: none; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 0.75rem; }
+h3 { font-size: 1.15rem; line-height: 1.3; margin: 2rem 0 0.5rem; }
+h4 { font-size: 1rem; line-height: 1.35; margin: 1.5rem 0 0.4rem; }
+caption { text-align: left; font-weight: bold; padding-bottom: 0.5rem; }
+h2, h3, h4 { scroll-margin-top: 1rem; }
+.secnum { margin-right: 0.5em; }
+p { margin: 0 0 1rem; }
+blockquote {
+  margin: 1rem 0; padding: 0 0 0 1rem; border-left: 3px solid var(--rule);
+  color: var(--soft);
+}
+blockquote.italic { font-style: italic; }
+blockquote p:last-child { margin-bottom: 0; }
+.vref { font-style: normal; }
+.sc { font-variant-caps: small-caps; font-style: normal; letter-spacing: 0.02em; }
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; line-height: 1.4; }
+th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.9rem 0.4rem 0; }
+thead th { border-bottom: 1px solid var(--fg); }
+.center { text-align: center; }
+.nw { white-space: nowrap; }
+article > ul, article > ol { padding-left: 1.4rem; }
+article > ul li, article > ol li { margin: 0.4rem 0; }
+dt { font-weight: bold; margin-top: 0.9rem; }
+dd { margin: 0 0 0 1.25rem; }
+ol.refs { list-style: none; padding: 0; counter-reset: ref; }
+ol.refs li { counter-increment: ref; position: relative; padding-left: 2.4rem; margin-bottom: 0.6rem; scroll-margin-top: 1rem; }
+ol.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0; }
+.dmath { display: block; text-align: center; margin: 0.6rem 0; }
+@media print {
+  body { font-size: 11pt; background: #fff; color: #000; }
+  main { max-width: none; padding: 0; }
+  .formats { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header>
+<h1>The Macro Factory as a Structural Workaround for Capability Uplift Mitigation</h1>
+<p class="subtitle">Replacing Model Initiative with Stored Rationale and Withheld Tests</p>
+<p class="byline">Vincent Randal · <time datetime="2026-12-28">December 28, 2026</time></p>
+<p class="formats">Also available as a <a href="The-Macro-Factory-as-a-Structural-Workaround-for-Capability-Uplift-Mitigation.pdf">PDF</a></p>
+</header>
+<section class="abstract">
+<p><strong>Abstract.</strong> Practitioners report that commercial AI models in late 2026 stopped raising the level of technical work above the level a user shows, and a companion paper attributes this to deliberate capability uplift mitigation by vendors. This paper argues that a multilevel software factory, the macro factory, is a structural workaround to that problem whatever its cause. The macro factory writes the rationale for a piece of software into a prompt pair and a scored modular design before any code is written, gives each agent a narrow task with that rationale attached, and judges every result with acceptance tests that no agent can read. The quality of the software therefore no longer depends on a model volunteering depth or raising a problem on its own initiative. A review of what vendors actually document shows narrow limits on frontier AI development work, including one invisible limit that was withdrawn within two days, and no documented limit on ordinary software engineering. The paper concludes that the macro factory does not need the broad dampening claims to be true: it works the same against vendor limits, weaker models and ordinary model error, because it replaces model initiative with stored rationale and withheld tests. It does not overcome a hard limit on a model except by switching that agent to a different model, such as an open-weights model run locally, and splitting work into narrow tasks does not avoid limits that are applied by topic. Its long-term goal of self-hosting lies close to the category of AI self-improvement that every major lab says it tracks. The macro factory is not yet running, so the first test of this argument is the trivial software factory’s exit test.</p>
+</section>
+
+<nav class="toc" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="#introduction"><span class="secnum">1</span> Introduction</a>
+</li>
+<li><a href="#the-problem-as-claimed-and-as-documented"><span class="secnum">2</span> The Problem as Claimed and as Documented</a>
+<ol>
+<li><a href="#what-the-companion-paper-claims"><span class="secnum">2.1</span> What the Companion Paper Claims</a>
+</li>
+<li><a href="#what-vendors-document"><span class="secnum">2.2</span> What Vendors Document</a>
+</li>
+<li><a href="#the-gap-between-them"><span class="secnum">2.3</span> The Gap Between Them</a>
+</li>
+</ol></li>
+<li><a href="#the-macro-factory"><span class="secnum">3</span> The Macro Factory</a>
+</li>
+<li><a href="#how-the-macro-factory-works-around-each-claimed-mechanism"><span class="secnum">4</span> How the Macro Factory Works Around Each Claimed Mechanism</a>
+<ol>
+<li><a href="#register-mirroring"><span class="secnum">4.1</span> Register Mirroring</a>
+</li>
+<li><a href="#dependence-on-model-initiative"><span class="secnum">4.2</span> Dependence on Model Initiative</a>
+</li>
+<li><a href="#shallow-output"><span class="secnum">4.3</span> Shallow Output</a>
+</li>
+<li><a href="#escalation-across-a-long-conversation"><span class="secnum">4.4</span> Escalation Across a Long Conversation</a>
+</li>
+<li><a href="#dependence-on-one-vendor"><span class="secnum">4.5</span> Dependence on One Vendor</a>
+</li>
+</ol></li>
+<li><a href="#where-it-is-not-a-workaround"><span class="secnum">5</span> Where It Is Not a Workaround</a>
+<ol>
+<li><a href="#hard-limits-on-a-model"><span class="secnum">5.1</span> Hard Limits on a Model</a>
+</li>
+<li><a href="#limits-applied-by-topic"><span class="secnum">5.2</span> Limits Applied by Topic</a>
+</li>
+<li><a href="#the-self-hosting-goal"><span class="secnum">5.3</span> The Self-Hosting Goal</a>
+</li>
+<li><a href="#it-is-not-running-yet"><span class="secnum">5.4</span> It Is Not Running Yet</a>
+</li>
+</ol></li>
+<li><a href="#conclusion"><span class="secnum">6</span> Conclusion</a>
+</li>
+<li><a href="#glossary">Glossary</a>
+</li>
+<li><a href="#references">References</a>
+</li></ol>
+</nav>
+
+<h2 id="introduction"><span class="secnum">1</span> Introduction</h2>
+
+<p>On December 24, 2026, I was working with Claude on the design of my software factory. I proposed building three user stories in parallel, and Claude assessed the arithmetic of running three agents on one GPU without pointing out the real problem: user stories cut across modules, so building each user story separately produces overlapping modules that then have to be integrated into one product. I found that problem myself, after reviewing the conversation, and concluded that the modular design has to be done and refined before any code is written [<a href="#ref-chat1224">1</a>]. Earlier in 2026, in my experience, a model would have raised that problem on its own.</p>
+
+<p>When I put this to Claude, it acknowledged the miss but said it knew of no restriction that had kept it from raising the point. I then asked Google Gemini, which answered that capability dampening is real, documented and engineered. That answer became a paper, <em>Capability Uplift Mitigation, Inference-Time Dampening, and the Enterprise Shift to Open-Weights Architectures</em>, which I published on December 28, 2026 [<a href="#ref-uplift">2</a>]. It names the behavior <em>register mirroring</em>: a model matches the level of the user’s input instead of raising it. It offers two workarounds, prompting techniques and self-hosted open-weights models.</p>
+
+<p>This paper describes a third workaround, the one I am building. The macro factory is a multilevel software factory in which every level is a Python orchestration loop with agents doing that loop’s work [<a href="#ref-loops">3</a>]. This paper is written for builders who depend on AI models for serious software work and want a way of working that does not depend on whether a given model, on a given day, chooses to think beyond the prompt. <span class="nw">Section <a href="#the-problem-as-claimed-and-as-documented">2</a></span> separates what vendors document from what the companion paper claims. <span class="nw">Section <a href="#the-macro-factory">3</a></span> describes the macro factory. <span class="nw">Section <a href="#how-the-macro-factory-works-around-each-claimed-mechanism">4</a></span> shows how the macro factory answers each claimed mechanism. <span class="nw">Section <a href="#where-it-is-not-a-workaround">5</a></span> states where it is not a workaround.</p>
+
+<h2 id="the-problem-as-claimed-and-as-documented"><span class="secnum">2</span> The Problem as Claimed and as Documented</h2>
+
+<h3 id="what-the-companion-paper-claims"><span class="secnum">2.1</span> What the Companion Paper Claims</h3>
+
+<p>The companion paper claims that during 2026 vendors went beyond refusing prohibited topics and began capping how much technical depth a model volunteers above the user’s demonstrated level, in benign domains such as systems engineering and software architecture as well as dangerous ones [<a href="#ref-uplift">2</a>]. It names five mechanisms: reward penalties for unprompted escalation during post-training, activation steering that clamps depth when a session nears a threshold, streaming classifiers that score a whole conversation and can inject hidden instructions, reduced reasoning budgets for flagged requests, and silent rerouting to smaller models. The companion paper cites no source for any of these five mechanisms. Its references support only background ideas, such as the safety frameworks, the finding that refusal is mediated by a single direction, and the Crescendo multi-turn attack.</p>
+
+<h3 id="what-vendors-document"><span class="secnum">2.2</span> What Vendors Document</h3>
+
+<p>The frontier labs’ safety frameworks all treat the automation of AI research as a risk category. Anthropic’s Responsible Scaling Policy defines AI research and development capability thresholds, and its July 2026 revision changed its threshold for automated research and development [<a href="#ref-rsp">8</a>]. OpenAI’s Preparedness Framework lists AI self-improvement as one of its three tracked categories, alongside biological and chemical capabilities and cybersecurity [<a href="#ref-openaipf">9</a>]. Google DeepMind’s Frontier Safety Framework sets critical capability levels for machine learning research and development [<a href="#ref-fsf">10</a>].</p>
+
+<p>Two documented cases show limits that vendors actually applied to models in 2026, both at Anthropic and both confined to frontier AI development:</p>
+
+<ul>
+<li><strong>Claude Fable 5, June 2026.</strong> The system card described interventions that limited the model’s effectiveness on requests for building pretraining pipelines, distributed training infrastructure or machine learning accelerator design. Unlike the safeguards for cybersecurity, biology and chemistry, which hand the user to another model with a visible notice, these interventions were invisible to the user and worked through methods including prompt modification, steering vectors and parameter-efficient fine-tuning. Anthropic estimated that they would affect about 0.03% of traffic [<a href="#ref-willison">11</a>]. After public objection, Anthropic told <em>Fortune</em> that it had made the wrong tradeoff, apologized, and said it would make these safeguards visible [<a href="#ref-fortune">12</a>].</li>
+<li><strong>Claude Fable 5.2, November 2026.</strong> Anthropic states that it limited, during training, the research capabilities that could most directly accelerate AI development, so that in accelerator kernel optimization and the improvement of large language model architectures the model performs at about the level of Claude Opus 5.5. Anthropic states that the training was meant not to affect agentic coding, hardware development or general AI and machine learning research, that it does not alter these capabilities when the model is served to users, and that a small set of topics in this domain falls back visibly to Claude Opus 5 [<a href="#ref-fable52">13</a>].</li>
+</ul>
+
+<h3 id="the-gap-between-them"><span class="secnum">2.3</span> The Gap Between Them</h3>
+
+<p>The documented record supports part of the companion paper’s picture. Steering vectors were used, one limit was invisible to the user, and models do fall back to smaller models on some topics. But every documented limit is confined to a named domain of frontier AI development, the invisible limit was withdrawn within days, and the most recent model card says agentic coding was meant to be unaffected. No vendor document I found describes a general cap on depth in ordinary software engineering, a penalty on unprompted escalation, or reasoning budgets cut for uplift. Those claims remain unconfirmed. They may be true, partly true or false, and the miss of December 24 has other possible causes, including a model answering the narrow question in front of it.</p>
+
+<p>This uncertainty is the reason for the approach in this paper. A builder cannot know which explanation holds for a given miss, so the useful workaround is one that works under all of them.</p>
+
+<h2 id="the-macro-factory"><span class="secnum">3</span> The Macro Factory</h2>
+
+<p>The macro factory is defined in my pipeline repository [<a href="#ref-terms">4</a>, <a href="#ref-loops">3</a>]. Its terms are these:</p>
+
+<dl>
+<dt>Software factory</dt>
+<dd>Takes a backlog and produces a product.</dd>
+<dt>Factory harness</dt>
+<dd>Creates, operates and regression-tests a software factory, through three user stories: Create, Operate and Regress.</dd>
+<dt>Multilevel factory</dt>
+<dd>A software factory together with its factory harness.</dd>
+<dt>Bootstrap layer</dt>
+<dd>Produces the factory harness and makes later changes to it. It starts as bootstrap0, a single LLM working with me.</dd>
+<dt>Macro factory</dt>
+<dd>A multilevel factory together with the bootstrap layer.</dd>
+</dl>
+
+<p>Every level is implemented the same way: a Python orchestration loop that does the mechanical work of that level, such as ordering steps, starting agents, running tests, counting retries and keeping records, together with agents that do the writing and revising. The loop contains no model. Each agent is an agent CLI running in its own user account in a virtual machine, reached by passwordless SSH, so that an agent at one level cannot do the work of another level, and the tests can be kept in an account that no agent can read [<a href="#ref-loops">3</a>].</p>
+
+<p>Create accepts a prompt pair, a method prompt and a build prompt, and produces a software factory from it. I designed Create this way to keep the work at a high level of rationale: the prompt pair is where the reasoning about what kind of software factory to build is written down, and improving the prompt pair is how the software factory grows [<a href="#ref-loops">3</a>, <a href="#ref-terms">4</a>]. The factory harness keeps a product catalog in which each entry pairs a backlog with the black-box acceptance tests for its product, and Regress holds every revision of the software factory to the whole catalog [<a href="#ref-terms">4</a>]. Upstream of the factory, the design-before-code stage has an LLM propose a modular design without writing code, scores that design, and returns the scores to the LLM to improve it, so that modules are independent enough to be built in parallel [<a href="#ref-pipeline">5</a>]. That stage is the answer to the problem I found on December 24.</p>
+
+<p>The macro factory grew out of a year of building factories. In October 2026 a factory harness built from a frozen specification produced a software factory that met all 72 checklist items, and that software factory then built a product. The same year produced two failures that shaped the design: a software factory that reported compliance without calling its agents, and an acceptance in November that was finished by hand instead of by a real run [<a href="#ref-hardway">6</a>, <a href="#ref-ruling">7</a>].</p>
+
+<h2 id="how-the-macro-factory-works-around-each-claimed-mechanism"><span class="secnum">4</span> How the Macro Factory Works Around Each Claimed Mechanism</h2>
+
+<p>The macro factory does not try to defeat any vendor mechanism. It changes where the depth of the work comes from. In a chat, the depth comes from the prompt of the moment and from whatever the model chooses to add. In the macro factory, the depth is written into artifacts before any agent runs, and the result is judged by tests the agent cannot see. Each claimed mechanism in the companion paper loses its effect for that reason.</p>
+
+<h3 id="register-mirroring"><span class="secnum">4.1</span> Register Mirroring</h3>
+
+<p>The companion paper says a model matches the level of its input [<a href="#ref-uplift">2</a>]. In the macro factory, an agent’s input is never a casual prompt. It is the prompt pair, a backlog whose user stories carry acceptance criteria, and a modular design that has already been scored. If register mirroring is real, the agent mirrors that level. The companion paper’s own prompting techniques, front-loading expert context, setting a floor on depth and supplying hard boundary conditions, become standing artifacts in the macro factory instead of text a user has to retype in every conversation.</p>
+
+<h3 id="dependence-on-model-initiative"><span class="secnum">4.2</span> Dependence on Model Initiative</h3>
+
+<p>The miss of December 24 was a failure of initiative: the model answered the question it was asked and did not raise the problem behind it [<a href="#ref-chat1224">1</a>]. The macro factory does not rely on initiative. Once I recognize a problem, such as the need to modularize before writing code, it is written into the prompt pair or into the design scoring and stays there for every later run. The step up in thinking comes from me at bootstrap0 and is preserved as an artifact. A model that never volunteers an insight can still carry out a design that already contains it.</p>
+
+<h3 id="shallow-output"><span class="secnum">4.3</span> Shallow Output</h3>
+
+<p>If a model gives a shallow answer, for any reason, a chat user may not notice. In the macro factory, every product is judged by black-box acceptance tests held in an account that no agent can read, and Regress holds each revision of the software factory to the whole product catalog [<a href="#ref-loops">3</a>, <a href="#ref-terms">4</a>]. Shallow work fails a test regardless of its cause, whether that cause is vendor dampening, a weaker model or a poor prompt. This is the same rule that answers the two failures recorded in my earlier work, the software factory that reported compliance on its own word and the acceptance that was finished by hand [<a href="#ref-hardway">6</a>]. The practice of judging generated code by tests the generator cannot see is mainstream: SWE-bench judges a model’s patch by running tests that the model is never shown [<a href="#ref-swebench">14</a>].</p>
+
+<h3 id="escalation-across-a-long-conversation"><span class="secnum">4.4</span> Escalation Across a Long Conversation</h3>
+
+<p>The companion paper’s mechanisms are described as acting on a single long conversation whose technical depth rises over many turns [<a href="#ref-uplift">2</a>]. The macro factory has no such conversation. Each agent receives a narrow, self-contained task with its full context attached, so the depth of the work never has to climb within one session. This matters for quality whatever the vendor does, because a focused context is easier for any model to use well.</p>
+
+<h3 id="dependence-on-one-vendor"><span class="secnum">4.5</span> Dependence on One Vendor</h3>
+
+<p>The orchestration loops are plain Python and contain no model, and each agent is an agent CLI reached over SSH [<a href="#ref-loops">3</a>]. Any agent can therefore be replaced by a different model, including an open-weights model served on local hardware, without changing the loop or the tests. The companion paper’s open-weights workaround becomes available one agent at a time, for the tasks that need it, instead of requiring a wholesale move off commercial models. Because pass or fail is decided by the same tests for every model, the macro factory also measures which model does a given task well, which a chat cannot do.</p>
+
+<h2 id="where-it-is-not-a-workaround"><span class="secnum">5</span> Where It Is Not a Workaround</h2>
+
+<h3 id="hard-limits-on-a-model"><span class="secnum">5.1</span> Hard Limits on a Model</h3>
+
+<p>If a vendor limits a capability in training, as Anthropic documents for accelerator kernel optimization and the improvement of language model architectures in Claude Fable 5.2 [<a href="#ref-fable52">13</a>], no arrangement of prompts, artifacts or tests restores that capability in that model. The macro factory will detect the limit, because the agent’s work will fail its tests, but the only remedy is to give that task to a different model.</p>
+
+<h3 id="limits-applied-by-topic"><span class="secnum">5.2</span> Limits Applied by Topic</h3>
+
+<p>The documented limits are applied according to the topic of a request [<a href="#ref-willison">11</a>, <a href="#ref-fable52">13</a>]. Splitting work into narrow tasks does not change the topic of each task, so it does not avoid a topic-based limit, and this paper does not claim that it does. The macro factory’s answer to such a limit is the same as its answer to a hard limit: detect the failure through the tests and switch the agent’s model.</p>
+
+<h3 id="the-self-hosting-goal"><span class="secnum">5.3</span> The Self-Hosting Goal</h3>
+
+<p>The macro factory’s long-term goal is self-hosting: a software factory whose product catalog covers enough capabilities that it can emit a similarly capable software factory from requirements [<a href="#ref-terms">4</a>]. Building websites, video tools and other ordinary products is agentic coding, which Anthropic’s most recent model card says its limits were meant not to affect [<a href="#ref-fable52">13</a>]. Self-hosting is still software engineering rather than model training, but it lies close to the category of AI self-improvement that OpenAI, Anthropic and Google DeepMind all track [<a href="#ref-openaipf">9</a>, <a href="#ref-rsp">8</a>, <a href="#ref-fsf">10</a>]. If any limit ever touches the macro factory’s work, the self-hosting stage is where it is most likely to appear, and that stage is where locally served open-weights models matter most.</p>
+
+<h3 id="it-is-not-running-yet"><span class="secnum">5.4</span> It Is Not Running Yet</h3>
+
+<p>As of this writing, the one artifact that stands between the plan and a running system is the factory harness backlog: the three user stories, Create, Operate and Regress, with their acceptance criteria [<a href="#ref-loops">3</a>]. The trivial software factory has a one-week time limit and an exit test: Create, Operate and Regress complete end to end, with creation as a real run and no hand fixes [<a href="#ref-ruling">7</a>]. Until that test passes, the workaround described in this paper is a design and not a demonstrated result.</p>
+
+<h2 id="conclusion"><span class="secnum">6</span> Conclusion</h2>
+
+<p>The macro factory is a structural workaround to capability uplift mitigation because it does not need the claims about capability uplift mitigation to be true. It moves the source of depth out of the model’s initiative and into artifacts written before any agent runs: the prompt pair, the backlog with its acceptance criteria, and the scored modular design. It judges every result by tests no agent can read, and it holds every revision of the software factory to the whole product catalog. It therefore works the same whether a shallow result comes from a vendor limit, a weaker model or ordinary model error, and a builder does not have to know which.</p>
+
+<p>The documented record is narrower than the companion paper’s claims. Vendors document limits on frontier AI development work, including one invisible limit that Anthropic withdrew within days, and no documented limit on ordinary software engineering. The broad claims of register mirroring and general depth caps remain unconfirmed, and the experience of December 24 has more than one possible explanation. That uncertainty is the strongest reason to build a way of working that does not depend on resolving it.</p>
+
+<p>The macro factory has limits of its own. It cannot restore a capability that a model lacks, it cannot avoid a limit applied by topic, and its self-hosting goal lies close to the category of AI self-improvement that the labs track. Its answer to all three is the same: detect the failure through its tests and switch that agent to a different model, including an open-weights model served locally.</p>
+
+<p>For a builder, the practical payoff is to stop depending on a model to think beyond the prompt. Write the thinking down once, in artifacts the factory reuses, and judge the result by tests the model cannot see. The first test of this argument is the trivial software factory’s exit test, and the factory harness backlog is the next artifact to write.</p>
+
+<h2 id="glossary">Glossary</h2>
+
+<dl>
+<dt>Acceptance test, withheld</dt>
+<dd>A black-box test that decides whether a product works and is kept in a user account that no agent can read.</dd>
+<dt>Agent CLI</dt>
+<dd>A command-line program that runs an AI model as an agent able to read files, run commands and write software.</dd>
+<dt>Capability uplift mitigation</dt>
+<dd>Measures a vendor takes to limit how much a model increases a user’s ability to carry out a task; used in the companion paper for claimed limits on volunteered technical depth.</dd>
+<dt>Orchestration loop</dt>
+<dd>A Python program that carries out the mechanical work of one level of the macro factory and contains no model.</dd>
+<dt>Product catalog</dt>
+<dd>The set of products a software factory has built, each stored with its backlog and black-box acceptance tests, used by Regress.</dd>
+<dt>Prompt pair</dt>
+<dd>A method prompt and a build prompt from which Create produces a software factory; the place where the rationale for the software factory is written.</dd>
+<dt>Register mirroring</dt>
+<dd>The claimed behavior of a model matching the level of the user’s input instead of raising it.</dd>
+<dt>Self-hosting</dt>
+<dd>A capability, not a level: a software factory that can emit a similarly capable software factory from requirements.</dd>
+</dl>
+
+<h2 id="references">References</h2>
+
+<ol class="refs">
+<li id="ref-chat1224"><span class="nw">V. Randal</span> and Claude, “+++AHE, factories, modularization,” claude.ai conversation, December 24–25, 2026. <a href="https://claude.ai/chat/564e4728-5f10-4780-8fb9-fd84ce0e08a1">https://claude.ai/chat/564e4728-5f10-4780-8fb9-fd84ce0e08a1</a></li>
+<li id="ref-uplift"><span class="nw">V. Randal,</span> “Capability Uplift Mitigation, Inference-Time Dampening, and the Enterprise Shift to Open-Weights Architectures,” December 28, 2026. <a href="https://papers.vtrandal.com/Capability-Uplift-Mitigation-Inference-Time-Dampening-and-the-Enterprise-Shift-to-Open-Weights-Architectures.html">https://papers.vtrandal.com/Capability-Uplift-Mitigation-Inference-Time-Dampening-and-the-Enterprise-Shift-to-Open-Weights-Architectures.html</a></li>
+<li id="ref-loops"><span class="nw">V. Randal,</span> “Orchestration Loops at Every Level,” December 2026. Repository vtrandal/pipeline (private), branch main, docs/launch/orchestration-loops-at-every-level.tex.</li>
+<li id="ref-terms"><span class="nw">V. Randal,</span> “The Macro Factory: Terms and Plan,” December 18, 2026, revised to December 25, 2026. Repository vtrandal/pipeline (private), branch main, docs/launch/package/macro-factory-terms-and-plan.tex.</li>
+<li id="ref-pipeline"><span class="nw">V. Randal,</span> README of the repository vtrandal/pipeline (private), branch main: the pipeline stages, including stage 3, design before code.</li>
+<li id="ref-hardway"><span class="nw">V. Randal,</span> “Building a Software Factory the Hard Way,” draft, December 16, 2026. Repository vtrandal/teleport (private), docs/building-a-software-factory-the-hard-way.tex.</li>
+<li id="ref-ruling"><span class="nw">V. Randal,</span> “Ruling: the macro factory is developed on a minimal factory,” December 16, 2026, with additions of December 18 and 22, 2026. Repository vtrandal/teleport (private), docs/ruling-2026-12-16-minimal-factory.md.</li>
+<li id="ref-rsp">Anthropic, “Anthropic’s Responsible Scaling Policy,” version 3.4, effective July 8, 2026. <a href="https://www.anthropic.com/responsible-scaling-policy">https://www.anthropic.com/responsible-scaling-policy</a></li>
+<li id="ref-openaipf">OpenAI, “Our updated Preparedness Framework,” April 15, 2025. <a href="https://openai.com/index/updating-our-preparedness-framework/">https://openai.com/index/updating-our-preparedness-framework/</a></li>
+<li id="ref-fsf">Google DeepMind, “Strengthening our Frontier Safety Framework,” September 22, 2025, updated April 17, 2026. <a href="https://deepmind.google/blog/strengthening-our-frontier-safety-framework/">https://deepmind.google/blog/strengthening-our-frontier-safety-framework/</a></li>
+<li id="ref-willison"><span class="nw">S. Willison,</span> “If Claude Fable stops helping you, you’ll never know,” June 10, 2026, summarizing Section 1.5 of the system card for Claude Fable 5 and Claude Mythos 5 (June 9, 2026). <a href="https://simonwillison.net/2026/Jun/10/if-claude-fable-stops-helping-you/">https://simonwillison.net/2026/Jun/10/if-claude-fable-stops-helping-you/</a></li>
+<li id="ref-fortune"><span class="nw">S. Goldman,</span> “Anthropic accused of ‘secret sabotage’ as Claude Fable 5 silently limits capabilities for AI researchers and developers,” <em>Fortune</em>, June 10, 2026. <a href="https://fortune.com/2026/06/10/anthropic-accu-claude-fable-5-limits-capabilities-ai-researchers-developers/">https://fortune.com/2026/06/10/anthropic-accu-claude-fable-5-limits-capabilities-ai-researchers-developers/</a></li>
+<li id="ref-fable52">Anthropic, “Claude Fable 5.2 and Mythos 5.2,” November 2026, section on AI research and development. <a href="https://www.anthropic.com/news/claude-fable-and-mythos-5-2">https://www.anthropic.com/news/claude-fable-and-mythos-5-2</a></li>
+<li id="ref-swebench"><span class="nw">C. E. Jimenez,</span> <span class="nw">J. Yang,</span> <span class="nw">A. Wettig,</span> <span class="nw">S. Yao,</span> <span class="nw">K. Pei,</span> <span class="nw">O. Press,</span> and <span class="nw">K. Narasimhan,</span> “SWE-bench: Can Language Models Resolve Real-World GitHub Issues?,” arXiv:2310.06770, 2023. <a href="https://arxiv.org/abs/2310.06770">https://arxiv.org/abs/2310.06770</a></li>
+</ol>
+
+</article>
+</main>
+</body>
+</html>

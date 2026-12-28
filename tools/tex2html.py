@@ -108,7 +108,7 @@ ol.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0;
 # Font and layout switches that mean nothing on a reflowing page.
 IGNORED = {"upshape", "small", "RaggedRight", "raggedright", "centering", "noindent",
            "Huge", "huge", "LARGE", "Large", "large", "normalsize", "bfseries", "itshape", "par",
-           "addlinespace", "toprule", "midrule", "bottomrule", "arraybackslash"}
+           "addlinespace", "allowbreak", "toprule", "midrule", "bottomrule", "arraybackslash"}
 
 BLOCK_RE = re.compile(
     r"""
