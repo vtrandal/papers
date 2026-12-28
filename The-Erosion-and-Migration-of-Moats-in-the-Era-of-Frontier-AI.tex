@@ -2,74 +2,70 @@
 \usepackage[utf8]{inputenc}
 \usepackage{cmap}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{charter}
 \usepackage[margin=1in]{geometry}
-\usepackage{xcolor}
-\usepackage{hyperref}
+\usepackage[none]{hyphenat}
+\usepackage{fancyhdr}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{enumitem}
-\usepackage{titlesec}
-\usepackage{parskip}
-
-% Left-justified, ragged right, no hyphenation
-\hyphenpenalty=10000
-\exhyphenpenalty=10000
-\AtBeginDocument{\raggedright}
-\makeatletter
-\renewcommand{\@tocrmarg}{2.55em plus 1fil} % ragged right in the table of contents
-\makeatother
-
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdfauthor={Vincent Randal}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
 \newcommand{\doctitle}{The Erosion and Migration of Moats in the Era of Frontier AI}
 \newcommand{\docsubtitle}{From Defending Static Infrastructure to Accomplishing High-Value Outcomes}
-\newcommand{\docdate}{December 2026}
-
-\definecolor{linkblue}{RGB}{0, 70, 160}
-\definecolor{headergray}{RGB}{55, 65, 81}
-
-\hypersetup{
-    colorlinks=true,
-    linkcolor=linkblue,
-    urlcolor=linkblue,
-    citecolor=linkblue,
-    pdftitle={\doctitle},
-    pdfauthor={Strategic Synthesis}
-}
-
-\setcounter{tocdepth}{3}
-\setcounter{secnumdepth}{3}
-
-\titleformat{\section}{\Large\bfseries\raggedright\color{headergray}}{\thesection}{1em}{}
-\titleformat{\subsection}{\large\bfseries\raggedright\color{headergray}}{\thesubsection}{1em}{}
-\titleformat{\subsubsection}{\normalsize\bfseries\raggedright\color{headergray}}{\thesubsubsection}{1em}{}
+\newcommand{\docdate}{December 28, 2026}
+\hypersetup{pdftitle={\doctitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{Randal, V.}
+\fancyhead[R]{\doctitle}
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{\docdate}
+\setlength{\headheight}{14pt}
+% ragged right in the table of contents, since hyphenation is off
+\makeatletter
+\renewcommand{\@tocrmarg}{2.55em plus 1fil}
+\makeatother
 
 \begin{document}
+\raggedright
 
 \begin{titlepage}
-    \centering
-    \vspace*{2.5cm}
-    {\Huge\bfseries\color{headergray} \doctitle \par}
-    \vspace{0.75cm}
-    {\Large\itshape \docsubtitle \par}
-    \vspace{2cm}
-    \rule{\textwidth}{0.4pt}
-    \vspace{0.5cm}
-    \begin{abstract}
-    \noindent The accelerating pace at which frontier artificial intelligence vendors and service providers add intelligence, reasoning, and agentic capabilities to foundational models is rapidly democratizing human endeavor. As execution, middleware, and user interfaces become commoditized layers absorbed directly into base model runtimes, traditional software moats built around syntax, static workflows, and point solutions are evaporating. This document synthesizes the strategic shift from protecting legacy infrastructure to focusing on problem selection and end-user outcomes. It examines which defensive barriers are collapsing, where durable defensibility is migrating across the value stack, and how builders can navigate the resulting barbell economics of the modern AI landscape.
-    \end{abstract}
-    \vspace{0.5cm}
-    \rule{\textwidth}{0.4pt}
-    \vfill
-    {\large \docdate \par}
+\thispagestyle{empty}
+\centering
+\vspace*{0.6in}
+{\LARGE\bfseries \doctitle\par}
+\vspace{1em}
+{\large \docsubtitle\par}
+\vspace{2em}
+{\large Vincent Randal\par}
+\vspace{0.5em}
+{\docdate\par}
+\vspace{3em}
+\begin{minipage}{0.86\textwidth}
+\raggedright
+\setlength{\parskip}{0.6em}
+\textbf{Abstract.} The accelerating pace at which frontier artificial intelligence vendors and service providers add intelligence, reasoning, and agentic capabilities to foundational models is rapidly democratizing human endeavor. As execution, middleware, and user interfaces become commoditized layers absorbed directly into base model runtimes, traditional software moats built around syntax, static workflows, and point solutions are evaporating. This document synthesizes the strategic shift from protecting legacy infrastructure to focusing on problem selection and end-user outcomes. It examines which defensive barriers are collapsing, where durable defensibility is migrating across the value stack, and how builders can navigate the resulting barbell economics of the modern AI landscape. It concludes that any barrier made solely of code, syntax, or static workflow logic is being erased, that defensibility hardens at both ends of the value stack in compute and energy scale, proprietary operational context, deterministic trust, and physical-world distribution, and that clarity about which problems are worth solving becomes the decisive competitive edge.
+\end{minipage}
 \end{titlepage}
 
-\tableofcontents
-\newpage
+{\setlength{\parskip}{0.2em}\small\tableofcontents}
+\clearpage
+
+\section{Introduction}
+A moat is a structural advantage that keeps competitors from taking a business's customers or margins. For most of the software era, the deepest moats were made of engineering effort: a mature codebase, a large engineering organization, a proprietary user interface that customers had learned, and middleware that tied systems together. Each of these moats rested on the same assumption, which was that building software is slow and expensive.
+
+Frontier AI models are removing that assumption. The length of software tasks that frontier AI agents can complete with 50\% reliability has doubled roughly every seven months since 2019 \cite{kwa2025}. When a model can write the code, wire the integrations, and generate the interface, the cost of building software falls toward the cost of running the model, and a moat made of engineering effort stops protecting anything.
+
+This paper argues that defensibility is not disappearing but migrating. Section~\ref{sec:acceleration} describes how frontier vendors are absorbing execution into their models and why the bottleneck moves from how to build to what to accomplish. Section~\ref{sec:erosion} identifies the moats that are collapsing: proprietary interfaces and rigid workflows, middleware and agentic harnesses, codebases and implementation speed, and aggregated public knowledge. Section~\ref{sec:migration} identifies the moats that are hardening: intent, taste, and problem selection; system-of-record data and proprietary feedback loops; deterministic verification, liability, and trust; compute, capital, and energy scale; and distribution and physical-world integration. Section~\ref{sec:dynamics} explains the resulting barbell shape of the value stack through the economics of complements and sets out the posture builders should take. The Conclusion states the findings.
 
 \section{The Acceleration of AI Capabilities and Democratization of Endeavor}
+\label{sec:acceleration}
 
 \subsection{Rapid Capability Expansion by Frontier Vendors}
-Frontier model laboratories and major cloud service providers are expanding the cognitive and operational reach of general-purpose models at an accelerating cadence. Rather than merely improving token prediction or isolated benchmark scores, recent generations of models natively integrate long-horizon planning, multi-step reasoning, persistent memory, and direct tool execution. This continuous bundling of capability means that tasks previously requiring specialized engineering teams or complex software architectures are increasingly resolved by a single API call or autonomous agentic runtime.
+Frontier model laboratories and major cloud service providers are expanding the cognitive and operational reach of general-purpose models at an accelerating cadence. Rather than merely improving token prediction or isolated benchmark scores, recent generations of models natively integrate long-horizon planning, multi-step reasoning, persistent memory, and direct tool execution. METR measures this reach as the length of task, timed by how long human professionals take, that a model can complete with 50\% reliability, and finds that this length has grown exponentially with a doubling time of about seven months \cite{kwa2025}. This continuous bundling of capability means that tasks previously requiring specialized engineering teams or complex software architectures are increasingly resolved by a single API call or autonomous agentic runtime.
 
 \subsection{Commoditization of Execution, Middleware, and Boilerplate Engineering}
 When intelligence becomes abundant and inexpensive, the marginal cost of writing code, wiring APIs, and constructing standard software plumbing approaches zero. Generative software factories and multi-agent development loops automate boilerplate engineering and routine integration tasks. Consequently, execution speed and technical implementation alone cease to be scarce inputs, turning large swaths of traditional middleware into commoditized utilities.
@@ -81,75 +77,78 @@ Because frontier systems democratize the technical execution of complex projects
 Attempting to erect defensive barriers around existing software infrastructure, proprietary wrappers, or static pipelines is a losing strategic posture. Any moat predicated on technical friction, developer headcount, or the difficulty of replicating software features is actively being erased by the upward march of foundational model capabilities. Builders who spend capital defending legacy architectures risk being bypassed entirely as native model harnesses subsume their value proposition.
 
 \section{The Erosion of Traditional Software Moats}
+\label{sec:erosion}
 
 \subsection{Proprietary UI and Rigid Workflows}
 
-\subsubsection{Bypassing of Thin Wrappers and Form-Based Interfaces}
+\paragraph{Bypassing of thin wrappers and form-based interfaces.}
 For decades, enterprise and consumer software relied on structured graphical user interfaces, nested menus, and rigid form-based workflows to guide human operators through underlying databases. Thin AI wrappers that merely attach a chat interface or prompt template onto existing APIs offer minimal defensibility, as users and autonomous agents increasingly bypass manual screens in favor of direct goal execution.
 
-\subsubsection{Displacement by Dynamic UI Generation and Native Tool-Calling}
-Modern agentic systems interact directly with underlying data and services through native tool-calling protocols, rendering fixed human-centric interfaces optional. Furthermore, when visual presentation is required, models can synthesize bespoke, ephemeral user interfaces on the fly tailored to the exact task at hand, eroding the lock-in once enjoyed by standardized SaaS front ends.
+\paragraph{Displacement by dynamic UI generation and native tool-calling.}
+Modern agentic systems interact directly with underlying data and services through native tool-calling protocols, rendering fixed human-centric interfaces optional. The Model Context Protocol, released by Anthropic as an open standard in November 2024, is one such protocol: it replaces a custom integration for each data source with a single standard for connecting AI systems to the systems where data lives \cite{anthropic2024mcp}. Furthermore, when visual presentation is required, models can synthesize bespoke, ephemeral user interfaces on the fly tailored to the exact task at hand, eroding the lock-in once enjoyed by standardized SaaS front ends.
 
 \subsection{Middleware and Agentic Harnesses}
 
-\subsubsection{Absorption of Orchestration, Memory, and Tool-Use into Base Model Runtimes}
+\paragraph{Absorption of orchestration, memory, and tool use into base model runtimes.}
 Early AI application architectures relied heavily on third-party orchestration frameworks, external vector routing, and custom agentic harnesses to compensate for stateless models with narrow context windows. As frontier vendors bake native state management, massive context retention, multi-agent coordination, and sandboxed code execution directly into their core platforms, standalone orchestration middleware is systematically absorbed and rendered redundant.
 
 \subsection{Codebases and Implementation Speed}
 
-\subsubsection{Rapid Feature Cloning via Generative Software Factories and Multi-Agent Systems}
+\paragraph{Rapid feature cloning via generative software factories and multi-agent systems.}
 In a pre-AI software market, a mature codebase represented years of accumulated capital expenditure and engineering effort that competitors struggled to match. Today, autonomous coding agents can inspect a competitor's public behavior, infer its underlying schema, and generate a functional replica within days or hours, collapsing the time-to-market advantage of incumbent feature sets.
 
-\subsubsection{Diminishing Defensibility of Engineering Headcount}
+\paragraph{Diminishing defensibility of engineering headcount.}
 Large engineering organizations were historically viewed as structural moats capable of out-shipping smaller rivals. As individual architects amplified by agentic loops achieve the output of entire departments, sheer headcount becomes a source of organizational drag rather than defensibility.
 
 \subsection{Standardized Knowledge and Aggregation}
 
-\subsubsection{Absorption of Public Information Synthesis into Foundational Models}
+\paragraph{Absorption of public information synthesis into foundational models.}
 Platforms built on curating, indexing, or summarizing publicly accessible domain knowledge face existential pressure. Foundational models ingest, compress, and synthesize public corpora natively, eliminating the premium once paid for static knowledge bases, standard research portals, and routine white-collar analysis.
 
 \section{The Migration and Hardening of Durable Moats}
+\label{sec:migration}
 
 \subsection{Intent, Taste, and Problem Selection}
 
-\subsubsection{Scarcity of Domain Judgment and Output Validation}
-While AI democratizes production, it simultaneously floods markets with average output. Discernment, architectural taste, and deep domain expertise—knowing precisely what should exist and rigorously validating whether an AI-generated artifact meets high standards—emerge as critical differentiators that cannot be automated away.
+\paragraph{Scarcity of domain judgment and output validation.}
+While AI democratizes production, it simultaneously floods markets with average output. Discernment, architectural taste, and deep domain expertise---knowing precisely what should exist and rigorously validating whether an AI-generated artifact meets high standards---emerge as critical differentiators that cannot be automated away.
 
 \subsection{System-of-Record Data Gravity and Proprietary Feedback Loops}
 
-\subsubsection{Overcoming Model Statelessness with Live Operational Context}
-General-purpose models are fundamentally stateless engines whose intelligence is bounded by the context supplied at inference time. Organizations that control the authoritative system of record—housing live, proprietary operational state, customer histories, and real-time telemetry—retain powerful data gravity that external models cannot replicate without integration.
+\paragraph{Overcoming model statelessness with live operational context.}
+General-purpose models are fundamentally stateless engines whose intelligence is bounded by the context supplied at inference time. Organizations that control the authoritative system of record---housing live, proprietary operational state, customer histories, and real-time telemetry---retain powerful data gravity that external models cannot replicate without integration.
 
-\subsubsection{Closed-Loop Behavioral Data as a Differentiator}
+\paragraph{Closed-loop behavioral data as a differentiator.}
 Static datasets are rapidly commoditized, whereas continuous, closed-loop feedback generated by real users interacting with a live workflow compounds in value. Capturing fine-grained corrections, edge-case resolutions, and domain-specific outcomes creates a proprietary data flywheel that continuously tunes system behavior beyond baseline model capabilities.
 
 \subsection{Deterministic Verification, Liability, and Trust}
 
-\subsubsection{Bridging the Gap Between Stochastic Intelligence and High-Stakes Reliability}
-Frontier neural networks are inherently stochastic computing elements, meaning they remain prone to probabilistic variance and subtle failure modes. In mission-critical domains—such as healthcare, aerospace, finance, and industrial control—probabilistic plausibility is insufficient; durable value accrues to architectures that wrap stochastic intelligence in deterministic verification, formal testing, and ground-truth validation layers.
+\paragraph{Bridging the gap between stochastic intelligence and high-stakes reliability.}
+Frontier neural networks are inherently stochastic computing elements, meaning they remain prone to probabilistic variance and subtle failure modes. In mission-critical domains---such as healthcare, aerospace, finance, and industrial control---probabilistic plausibility is insufficient; durable value accrues to architectures that wrap stochastic intelligence in deterministic verification, formal testing, and ground-truth validation layers.
 
-\subsubsection{Underwriting Risk and Proving Mathematical/Regulatory Compliance}
-An AI model cannot bear legal accountability or sign off on regulatory compliance. Enterprises willingly pay enduring premiums to vendors and institutions that provide auditable proof of correctness, maintain regulatory certifications, and assume financial or legal liability when autonomous systems operate in the real world.
+\paragraph{Underwriting risk and proving mathematical and regulatory compliance.}
+An AI model cannot bear legal accountability or sign off on regulatory compliance. Regulation is making that accountability a legal requirement: the European Union's Artificial Intelligence Act, Regulation (EU) 2024/1689, lays down harmonised rules for placing AI systems on the market and putting them into service in the Union, with the heaviest obligations on high-risk systems \cite{euaiact2024}. Enterprises willingly pay enduring premiums to vendors and institutions that provide auditable proof of correctness, maintain regulatory certifications, and assume financial or legal liability when autonomous systems operate in the real world.
 
 \subsection{Compute, Capital, and Energy Scale}
 
-\subsubsection{Oligopolistic Barriers in Custom Silicon, Dedicated Power, and Frontier Training}
-Even as intelligence becomes cheap at the point of consumption, producing frontier intelligence requires unprecedented concentrations of capital, custom silicon supply chains, high-bandwidth networking, and gigawatt-scale power generation. These physical and financial requirements harden into an oligopolistic moat at the very bottom of the technology stack.
+\paragraph{Oligopolistic barriers in custom silicon, dedicated power, and frontier training.}
+Even as intelligence becomes cheap at the point of consumption, producing frontier intelligence requires unprecedented concentrations of capital, custom silicon supply chains, high-bandwidth networking, and gigawatt-scale power generation. The International Energy Agency projects that global data-centre electricity consumption will more than double to around 945~TWh by 2030, slightly more than Japan's total electricity consumption today, with AI as the most important driver \cite{iea2025}. On the capital side, David Cahn of Sequoia Capital estimated in June 2024 that the AI industry would need about \$600 billion in annual revenue to justify the hardware being bought for it \cite{cahn2024}. These physical and financial requirements harden into an oligopolistic moat at the very bottom of the technology stack.
 
 \subsection{Distribution and Physical-World Integration}
 
-\subsubsection{Direct End-User Relationships, Regulatory Approvals, and Supply Chain Anchors}
+\paragraph{Direct end-user relationships, regulatory approvals, and supply chain anchors.}
 Software updates travel at the speed of light, but human trust, institutional procurement cycles, and physical logistics move slowly. Entrenched customer distribution channels, hardware-software co-design, sensor fusion in physical environments, and established supply chains remain insulated from pure software disruption.
 
 \section{Strategic Dynamics and Framing the Debate}
+\label{sec:dynamics}
 
 \subsection{The ``Barbell'' Effect in the AI Value Stack}
 
-\subsubsection{Hollowing Out of the Software Middle Layer}
-Critics of the thesis that all moats are disappearing correctly identify that defensibility is not vanishing uniformly; rather, the value stack is bifurcating into a barbell shape. The middle layer—comprising traditional SaaS applications, generic middleware, and thin workflow wrappers—is being hollowed out as models expand upward and infrastructure consolidates downward.
+\paragraph{Hollowing out of the software middle layer.}
+Critics of the thesis that all moats are disappearing correctly identify that defensibility is not vanishing uniformly; rather, the value stack is bifurcating into a barbell shape. Bornstein, Appenzeller, and Casado divide the generative AI stack into infrastructure, models, and applications, and ask which of these layers is truly differentiated and defensible \cite{bornstein2023}. The middle layer---comprising traditional SaaS applications, generic middleware, and thin workflow wrappers---is being hollowed out as models expand upward and infrastructure consolidates downward.
 
-\subsubsection{Concentration of Power at Hyperscale Infrastructure and Trusted Edge Layers}
-Simultaneously, moats harden at both ends of the barbell. At the base sits hyperscale compute and foundational model infrastructure; at the edge sits trusted customer distribution, proprietary operational context, and physical-world execution.
+\paragraph{Concentration of power at hyperscale infrastructure and trusted edge layers.}
+Simultaneously, moats harden at both ends of the barbell. At the base sits hyperscale compute and foundational model infrastructure; at the edge sits trusted customer distribution, proprietary operational context, and physical-world execution. The following table summarizes the trajectory of each moat layer.
 
 \begin{table}[htbp]
 \centering
@@ -176,31 +175,61 @@ Liability \& Deterministic Trust & Hardens & High-stakes enterprises pay for aud
 
 \subsection{Economic Commoditization of Complements}
 
-\subsubsection{Rising Value of Exclusive Context and Iteration Speed as Intelligence Cheapens}
-A foundational principle of microeconomics holds that when the price of one input drops precipitously, demand and value shift toward its complements. As cognitive labor and software execution become abundant commodities, their direct complements—exclusive domain context, high-trust distribution, hardware integration, and rapid experimental iteration—command dramatically higher strategic value.
+\paragraph{Rising value of exclusive context and iteration speed as intelligence cheapens.}
+A foundational principle of microeconomics holds that when the price of one input drops precipitously, demand and value shift toward its complements. Joel Spolsky stated the strategic form of this principle in 2002: demand for a product rises when the price of its complements falls, so smart companies try to commoditize their products' complements \cite{spolsky2002}. As cognitive labor and software execution become abundant commodities, their direct complements---exclusive domain context, high-trust distribution, hardware integration, and rapid experimental iteration---command dramatically higher strategic value.
 
 \subsection{Friction Against Pure Democratization}
 
-\subsubsection{Inference Economics, Latency, Customer Acquisition Costs, and Institutional Inertia}
+\paragraph{Inference economics, latency, customer acquisition costs, and institutional inertia.}
 While frontier tools empower individual builders to create sophisticated systems without large teams, scaling an enterprise still encounters stubborn real-world friction. Inference cost structures at scale, real-time latency budgets, customer acquisition costs in noisy markets, and institutional inertia continue to separate viable businesses from mere technical demonstrations.
 
 \subsection{Actionable Posture for Builders}
 
-\subsubsection{Abandoning Software/Syntax Moats in Favor of Riding the Capability Curve}
-Builders must resist the instinct to over-engineer defensive scaffolding around current model limitations. Architectures designed to patch over temporary model weaknesses quickly turn into technical debt when the next model release solves the problem natively. The optimal strategy is to design lightweight, adaptable systems that ride the capability curve upward and capture value directly from end-user outcomes.
+\paragraph{Abandoning software and syntax moats in favor of riding the capability curve.}
+Builders must resist the instinct to over-engineer defensive scaffolding around current model limitations. Rich Sutton's observation from seventy years of AI research is that general methods that leverage computation are ultimately the most effective, and by a large margin, while methods that build in human knowledge are overtaken as computation grows \cite{sutton2019}. In the same way, architectures designed to patch over temporary model weaknesses quickly turn into technical debt when the next model release solves the problem natively. The optimal strategy is to design lightweight, adaptable systems that ride the capability curve upward and capture value directly from end-user outcomes.
 
-\subsubsection{Preempting Counterarguments by Distinguishing Dead Software Moats from Hardening Physical/Trust Moats}
+\paragraph{Preempting counterarguments by distinguishing dead software moats from hardening physical and trust moats.}
 When articulating this thesis to investors, founders, or enterprise leaders, the most persuasive framing explicitly separates dead software moats from durable structural moats. Conceding that capital scale, proprietary feedback loops, and deterministic trust harden under AI allows the core argument to stand unassailable: any barrier made solely of code, syntax, or static workflow logic is being erased, making clarity of purpose the ultimate competitive edge.
 
-\section{Glossary of Key Concepts}
+\section{Conclusion}
+The moats of the software era were made of engineering effort, and frontier AI is driving the cost of that effort toward the cost of running a model. Proprietary user interfaces, rigid workflows, orchestration middleware, mature codebases, large engineering organizations, and aggregated public knowledge no longer keep competitors out, because a model can now reproduce each of them quickly and cheaply.
+
+Defensibility has not disappeared. It has migrated to the two ends of the value stack. At the base, frontier training and inference require capital, custom silicon, and electric power on a scale that only a few organizations can supply. At the edge, the durable advantages are the ones a model cannot generate for itself: the authoritative system of record and the closed-loop feedback that comes from live use, deterministic verification and the willingness to bear legal liability for outcomes, and trusted distribution together with integration into the physical world. The economics of complements explains this shape: as intelligence and software execution become cheap, the assets that intelligence must be combined with become more valuable.
+
+For builders, the finding is that capital spent defending a barrier made solely of code is capital spent on a moat that is already being erased. The right posture is to build lightweight systems that improve as the models improve, to own or connect to the operational context and trust that models lack, and to compete on clarity about which problems are worth solving and on the judgment to validate the results. Clarity of purpose, not engineering capacity, becomes the decisive competitive edge.
+
+\section*{Glossary}
+\addcontentsline{toc}{section}{Glossary}
 
 \begin{description}[style=nextline]
     \item[Agentic Harness] The runtime scaffolding surrounding a foundational model that manages state, memory, planning loops, and tool invocation to execute multi-step tasks autonomously.
     \item[Barbell Effect] A market structure in which value and defensibility erode in the middle layer (traditional software and middleware) while concentrating at the two extremes (hyperscale compute infrastructure and trusted edge distribution).
     \item[Capability Curve] The trajectory of rapid, compounding improvements in foundational model reasoning, context length, and native tool execution over time.
-    \item[Commoditization of Complements] The economic dynamic whereby making one resource abundant and inexpensive (intelligence/code) increases the economic value of complementary assets (proprietary context, trust, distribution).
+    \item[Commoditization of Complements] The economic dynamic whereby making one resource abundant and inexpensive (intelligence and code) increases the economic value of complementary assets (proprietary context, trust, distribution).
     \item[Deterministic Verification] Engineering and mathematical validation layers that enforce strict correctness, safety, and compliance over the outputs of inherently stochastic AI models.
+    \item[Moat] A structural advantage that keeps competitors from taking a business's customers or margins.
     \item[System-of-Record Data Gravity] The structural advantage held by platforms that store authoritative, real-time operational data required to run core business processes.
 \end{description}
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{kwa2025} T.~Kwa, B.~West, J.~Becker, A.~Deng, K.~Garcia, M.~Hasin, S.~Jawhar, M.~Kinniment, N.~Rush, and S.~Von~Arx, ``Measuring AI Ability to Complete Long Tasks,'' METR, arXiv:2503.14499, March 2025. \href{https://arxiv.org/abs/2503.14499}{https://arxiv.org/abs/2503.14499}
+
+\bibitem{anthropic2024mcp} Anthropic, ``Introducing the Model Context Protocol,'' November 25, 2024. \href{https://www.anthropic.com/news/model-context-protocol}{https://www.anthropic.com/news/model-context-protocol}
+
+\bibitem{euaiact2024} European Parliament and Council of the European Union, ``Regulation (EU) 2024/1689 of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act),'' \emph{Official Journal of the European Union}, L series, July 12, 2024. \href{http://data.europa.eu/eli/reg/2024/1689/oj}{http://data.europa.eu/eli/reg/2024/1689/oj}
+
+\bibitem{iea2025} International Energy Agency, \emph{Energy and AI}, IEA, Paris, April 2025. \href{https://www.iea.org/reports/energy-and-ai}{https://www.iea.org/reports/energy-and-ai}
+
+\bibitem{cahn2024} D.~Cahn, ``AI's \$600B Question,'' Sequoia Capital, June 2024. \href{https://www.sequoiacap.com/article/ais-600b-question/}{https://www.sequoiacap.com/article/ais-600b-question/}
+
+\bibitem{bornstein2023} M.~Bornstein, G.~Appenzeller, and M.~Casado, ``Who Owns the Generative AI Platform?,'' Andreessen Horowitz, January 19, 2023. \href{https://a16z.com/who-owns-the-generative-ai-platform/}{https://a16z.com/who-owns-the-generative-ai-platform/}
+
+\bibitem{spolsky2002} J.~Spolsky, ``Strategy Letter V,'' \emph{Joel on Software}, June 12, 2002. \href{https://www.joelonsoftware.com/2002/06/12/strategy-letter-v/}{https://www.joelonsoftware.com/2002/06/12/strategy-letter-v/}
+
+\bibitem{sutton2019} R.~Sutton, ``The Bitter Lesson,'' March 13, 2019. \href{http://www.incompleteideas.net/IncIdeas/BitterLesson.html}{http://www.incompleteideas.net/IncIdeas/BitterLesson.html}
+
+\end{thebibliography}
 
 \end{document}
