@@ -1,3 +1,17 @@
 # Papers
 
-All papers on religion have been moved to the wordofgod repository and are published at https://wordofgod.vtrandal.com.
+Published papers by Vincent Randal. All papers on religion have been moved to the wordofgod repository and are published at https://wordofgod.vtrandal.com.
+
+## The Erosion and Migration of Moats in the Era of Frontier AI: From Defending Static Infrastructure to Accomplishing High-Value Outcomes
+
+- [Read online](The-Erosion-and-Migration-of-Moats-in-the-Era-of-Frontier-AI.html) (best for phones and for listening)
+- [Read the PDF](The-Erosion-and-Migration-of-Moats-in-the-Era-of-Frontier-AI.pdf)
+- [LaTeX source](The-Erosion-and-Migration-of-Moats-in-the-Era-of-Frontier-AI.tex)
+
+As frontier AI models absorb execution, middleware and user interfaces, moats built from code, syntax and static workflows are disappearing. This paper describes which barriers are collapsing, where durable defensibility is moving across the value stack (compute and energy scale, proprietary feedback loops, deterministic verification and liability, distribution and physical-world integration), and how builders can work within the resulting barbell economics.
+
+## Rebuilding the online editions
+
+Each HTML page is generated from its paper's LaTeX source. After editing a paper, run the converter on it, for example:
+
+    python3 tools/tex2html.py The-Erosion-and-Migration-of-Moats-in-the-Era-of-Frontier-AI.tex
