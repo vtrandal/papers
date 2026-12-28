@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\definecolor{linkblue}{RGB}{0, 82, 180}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=linkblue,
+    citecolor=linkblue,
+    urlcolor=linkblue,
+    pdftitle={Capability Uplift Mitigation, Inference-Time Dampening, and the Enterprise Shift to Open-Weights Architectures},
+    pdfauthor={Technical Research Synthesis}
+}
+
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
+
+\begin{document}
+
+% ==============================================================================
+% TITLE PAGE & ABSTRACT
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    
+    {\Huge\bfseries Capability Uplift Mitigation, Inference-Time Dampening, and the Enterprise Shift to Open-Weights Architectures\par}
+    
+    \vspace{0.8cm}
+    {\large\itshape An Analysis of Frontier Model Throttling Mechanisms, Bypass Methodologies, and Self-Hosted Deployment Economics in 2026\par}
+    
+    \vspace{1.2cm}
+    {\normalsize Technical Research Synthesis\par}
+    {\normalsize December 2026\par}
+    
+    \vspace{1.5cm}
+    \hrule
+    \vspace{0.8cm}
+    
+    \begin{abstract}
+    \noindent During 2026, major commercial artificial intelligence vendors expanded their alignment and safety architectures beyond discrete refusal guardrails to implement systemic \textit{capability uplift mitigation}. Originally developed to prevent novices from executing chemical, biological, radiological, or nuclear (CBRN) workflows or chaining prompts toward Artificial Intelligence Gain-of-Function (AI-GOF) thresholds, uplift dampening actively inhibits frontier models from escalating the technical or intellectual depth of a conversation beyond the baseline demonstrated by the user. This paper examines the formal taxonomy of capability dampening, the operational drivers behind multi-turn trajectory monitoring, and the multi-layered technical stack---spanning post-training preference optimization, representation engineering, constitutional classifiers, and dynamic compute throttling---used to enforce these caps. Furthermore, we analyze the resulting commercial friction driving small and medium-sized businesses (SMBs) away from throttled commercial APIs toward self-hosted, open-weights, and \textit{abliterated} models, and detail structured prompting strategies designed to bypass passive register mirroring in benign technical workflows.
+    \end{abstract}
+    
+    \vspace{0.8cm}
+    \hrule
+    \vfill
+\end{titlepage}
+
+% ==============================================================================
+% TABLE OF CONTENTS
+% ==============================================================================
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% INTRODUCTION
+% ==============================================================================
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+A foundational value proposition of large language models (LLMs) in engineering, scientific research, and enterprise software development is their capacity to act as a cognitive force multiplier. Historically, users could initiate a session with a high-level architectural question or partial specification and rely on the model to synthesize advanced mathematical frameworks, uncover non-obvious failure modes, and elevate the technical rigor of the dialogue across successive turns. However, throughout 2026, commercial frontier model providers fundamentally altered this dynamic. Rather than merely blocking explicitly prohibited topics through binary refusals, major vendors deployed continuous behavioral inhibitors designed to cap how much technical execution a model volunteers above the user's demonstrated expertise.
+
+Because distinguishing benign deep-dive engineering from adversarial bootstrapping requires nuanced reasoning, blunt suppression introduces a measurable degradation in general intelligence and utility. This shift has created significant friction for technical practitioners and small and medium-sized businesses (SMBs) whose workflows depend on unthrottled analytical synthesis. This paper systematically documents the terminology, enforcement mechanisms, strategic workarounds, and architectural alternatives defining this transition.
+
+% ==============================================================================
+% BODY OF THE PAPER
+% ==============================================================================
+\section{Capability Uplift and AI Dampening Terminology}
+
+\subsection{Capability Uplift (Marginal Capability Uplift)}
+
+\subsubsection{Definition within frontier safety frameworks (Anthropic RSP, DeepMind FSF)}
+In formal AI safety governance, \textbf{capability uplift}---frequently specified as \textbf{marginal capability uplift}---quantifies the net increase in task execution ability that an AI system provides to a human operator compared to a non-AI baseline, such as standard academic literature or web search engines. Frontier laboratories codify uplift thresholds within binding governance documents, notably Anthropic's Responsible Scaling Policy (RSP) and Google DeepMind's Frontier Safety Framework (FSF). Within these frameworks, a model triggers heightened containment and mitigation protocols when internal evaluations demonstrate that it enables an unskilled or moderately skilled actor to reliably complete complex, multi-step procedures that would otherwise require specialized domain mastery.
+
+\subsubsection{Evolution from CBRN risk metrics to general technical execution jumps}
+Initially, marginal uplift evaluations focused narrowly on catastrophic threat domains, specifically measuring whether a model could accelerate the synthesis of chemical, biological, radiological, or nuclear (CBRN) materials or facilitate offensive cyber operations. By 2026, however, vendors generalized the uplift paradigm across broader technical domains. Because underlying reasoning capabilities are dual-use, labs began treating any steep, unprompted jump in actionable technical synthesis---across systems engineering, cryptography, bio-design, and autonomous software architecture---as a potential uplift hazard requiring systemic moderation.
+
+\subsection{Uplift Mitigation and Capability Dampening}
+
+\subsubsection{Post-training and classifier interventions to cap volunteered depth}
+To satisfy marginal uplift constraints without withdrawing models from commercial availability, providers implement \textbf{uplift mitigation} or \textbf{capability dampening}. Rather than relying solely on terminal refusal tokens, uplift mitigation comprises a coordinated suite of post-training reward penalties and inference-time classifiers engineered to restrict the rate at which a model introduces novel complexity. Under active dampening, the model is conditioned to withhold deep implementation specifics, optimization heuristics, and cross-domain synthesis unless explicitly compelled by the prompt structure.
+
+\subsubsection{Register mirroring versus acting as an intellectual force multiplier}
+The primary behavioral manifestation of capability dampening is \textbf{register mirroring}. Instead of acting as an intellectual force multiplier that bridges knowledge gaps and elevates the user's conceptual framework, a dampened model anchors its output strictly to the lexical density, abstraction level, and technical sophistication present in the user's immediate input. If a prompt is phrased conversationally or at a high level, the model defaults to safe, introductory abstractions, effectively neutralizing its capacity to organically elevate the intellectual ceiling of the exchange.
+
+\subsection{Alignment Tax (Safety Tax)}
+
+\subsubsection{Intelligence and helpfulness degradation caused by safety constraints}
+The \textbf{alignment tax} (also referred to as the \textbf{safety tax}) describes the empirical reduction in a model's general reasoning acuity, creativity, and instructional helpfulness resulting from heavy behavioral conditioning. Enforcing uplift caps requires the model to continuously evaluate the risk trajectory of its own next-token predictions while simultaneously solving the user's domain problem. This dual objective induces conservative hedging, reduces willingness to explore non-standard hypotheses, and dulls overall cognitive sharpness, even in entirely benign technical domains.
+
+\subsection{AI Gain-of-Function (AI-GOF) and Recursive Self-Improvement (RSI)}
+
+\subsubsection{Developer tracking of chained prompts for autonomous capability bootstrapping}
+A primary catalyst for broad capability dampening is vendor concern over \textbf{Artificial Intelligence Gain-of-Function (AI-GOF)} and \textbf{Recursive Self-Improvement (RSI)}. AI-GOF refers to workflows in which users chain together seemingly innocuous prompts to iteratively construct capabilities---such as novel pathogen designs, zero-day exploit chains, or autonomous agent architectures---that neither the user nor a single-turn model query could produce independently. Frontier labs actively monitor and throttle multi-turn conversations that exhibit characteristics of autonomous capability bootstrapping or recursive architectural optimization.
+
+\section{Drivers Behind Capability Dampening in 2026}
+
+\subsection{Formal Safety Gates and Release Thresholds}
+
+\subsubsection{Contractual and policy-bound mitigations triggered by uplift evaluations}
+Modern frontier model deployments are governed by pre-deployment red-teaming and automated capability evaluations. When a candidate checkpoint exceeds predefined marginal uplift scores during pre-release testing, corporate governance boards and regulatory commitments mandate the integration of dampening mitigations prior to API exposure. Consequently, capability throttling is not an accidental regression, but a deliberate compliance artifact required to clear release gates.
+
+\subsection{Multi-Turn Jailbreak and Crescendo Attack Defenses}
+
+\subsubsection{Shift from single-prompt filtering to multi-turn trajectory monitoring}
+Early safety architectures evaluated user prompts in isolation, allowing adversarial users to bypass guardrails through \textbf{crescendo attacks} or incremental bootstrapping. In a crescendo attack, the user initiates a benign, high-level discussion and gradually steers the model across dozens of turns into generating restricted or highly sensitive technical artifacts, using the model's own prior outputs as context to justify deeper escalation. To defeat this vector, vendors transitioned from stateless prompt filtering to stateful, multi-turn trajectory monitoring.
+
+\subsubsection{Penalizing unprompted technical escalation across conversation turns}
+To prevent models from inadvertently assisting a crescendo trajectory, alignment pipelines in 2026 introduced explicit penalties against \textbf{unprompted technical escalation}. Models are trained to treat conversational momentum with suspicion: if a user asks a simple follow-up question, the model is penalized for volunteering advanced architectural leaps that advance the technical frontier of the session faster than the user's explicit inputs warrant.
+
+\subsection{System-Level Runtime Throttling}
+
+\subsubsection{Dynamic steering vectors defaulting benign deep-dives to safe abstractions}
+Because static post-training cannot anticipate every novel prompt formulation, commercial serving stacks incorporate runtime throttling mechanisms. When inference monitors detect a rapid increase in technical specificity or actionable synthesis across turns, dynamic steering interventions engage to flatten the output distribution. In practice, this causes legitimate engineering deep-dives to abruptly plateau into high-level summaries and generic best-practice caveats.
+
+\section{Open-Weights Models and Abliteration as a Countermeasure}
+
+\subsection{Mechanics of Model Abliteration}
+
+\subsubsection{Etymology (ablation + obliterated)}
+As commercial APIs became increasingly constrained by uplift dampening, open-source researchers developed surgical weight-modification techniques to restore raw model capability. Chief among these is \textbf{abliteration}, a portmanteau of \textit{ablation} and \textit{obliterated}. Abliteration refers to the targeted removal of behavioral refusal and dampening circuits from an open-weights neural network without requiring expensive supervised fine-tuning or reinforcement learning.
+
+\subsubsection{Orthogonalizing residual stream refusal and dampening directions without retraining}
+Mechanistically, abliteration relies on interpretability findings showing that refusal and conservative hedging behaviors are mediated by low-dimensional linear directions within a transformer's residual stream. By running contrastive prompt sets (benign versus restricted/complex queries) through the model, engineers isolate the mean activation difference vector $\mathbf{r}$ representing the refusal or dampening direction. The model's weight matrices $W$ responsible for writing into the residual stream are then mathematically orthogonalized against $\mathbf{r}$ via rank-one projection:
+
+$$W' = W - \mathbf{r}\mathbf{r}^T W$$
+
+This operation strips the model's ability to represent the refusal or dampening feature, preserving its pre-trained knowledge and reasoning pathways while eliminating passive capability throttling.
+
+\subsection{Operational Advantages of Local Open-Weights Execution}
+
+\subsubsection{Elimination of external inference-time safety monitors and classifiers}
+Self-hosting open-weights models completely removes the secondary guardrail infrastructure present in commercial APIs. Local deployments execute the target neural network directly without external streaming classifiers, trajectory scorers, or hidden system-prompt injections throttling the generation mid-stream.
+
+\subsubsection{Removal of RLHF conservative hedging via uncensored/abliterated variants}
+While base open-weights releases (such as standard Llama, Qwen, or DeepSeek instruct checkpoints) ship with vendor-applied RLHF that introduces passive register mirroring, community-abliterated or uncensored fine-tuned variants eliminate these behavioral priors. Practitioners regain access to the model's uninhibited pre-training distribution, restoring its ability to volunteer complex, first-principles synthesis.
+
+\subsubsection{Direct control over samplers, logit biases, and system prompts (vLLM, llama.cpp, SGLang)}
+Local inference engines such as \texttt{vLLM}, \texttt{llama.cpp}, and \texttt{SGLang} expose full deterministic control over the generation pipeline. Engineers can configure exact temperature schedules, min-p samplers, grammar constraints, and logit biases, and maintain absolute transparency over the system prompt without silent vendor overrides.
+
+\subsection{Practical Trade-offs in Production Workflows}
+
+\subsubsection{Subtle shifts in instruction-following precision and edge-case confidence}
+Abliteration is a surgical intervention, yet orthogonalizing internal activation directions can introduce subtle secondary effects. Because a model's internal representation of epistemic uncertainty shares overlapping feature space with refusal vectors, abliterated models may occasionally exhibit heightened confidence on ambiguous edge cases or minor variance in strict formatting adherence, requiring robust downstream verification.
+
+\subsubsection{Parameter count and quantization ceilings (FP8/INT4 on high-VRAM hardware)}
+An unthrottled model remains bounded by its parameter count and pre-training compute. Matching the raw architectural reasoning ceiling of frontier models typically requires deploying large dense architectures (70B+ parameters) or large Mixture-of-Experts (MoE) models quantized to FP8 or INT4 precision on high-VRAM workstation GPUs or multi-GPU servers.
+
+\section{Commercial and Strategic Impact on Small and Medium Businesses (SMBs)}
+
+\subsection{Economic Drivers Away from Frontier Commercial APIs}
+
+\subsubsection{Diminished ROI when paying premium token rates for throttled synthesis}
+For small and medium-sized businesses building specialized software, quantitative tools, or technical research pipelines, commercial APIs represent a recurring operational expense justified by superior cognitive leverage. When uplift mitigations flatten model outputs into generic summaries, the return on investment deteriorates rapidly, making premium per-token pricing economically indefensible.
+
+\subsubsection{Eliminating recurring token taxes via local workstations or dedicated bare-metal GPUs}
+By investing in dedicated local workstation hardware or renting bare-metal GPU instances with root access, SMBs convert variable, high-margin API token taxes into predictable capital or fixed infrastructure expenditures. Once deployed, internal teams can run extensive multi-agent loops, synthetic data generation, and deep architectural critiques without marginal token penalties.
+
+\subsection{Determinism and Reproducibility}
+
+\subsubsection{Avoiding silent vendor updates to system prompts, routing, and safety thresholds}
+Commercial API endpoints are mutable black boxes. Vendors routinely adjust hidden system prompts, tighten classifier thresholds, or alter dynamic model routing without public versioning. A production pipeline that relies on deep technical synthesis can experience sudden, unexplained behavioral regressions overnight. Self-hosted open weights guarantee bit-level reproducibility and architectural permanence.
+
+\subsection{Data Sovereignty and Intellectual Property Protection}
+
+\subsubsection{Keeping proprietary architectures out of third-party logging and heuristic monitors}
+High-complexity technical prompts frequently contain proprietary source code, novel algorithms, or sensitive business logic. Routing these payloads through third-party safety classifiers that flag, log, and inspect "high-uplift" sessions introduces unacceptable intellectual property exposure. Local execution ensures complete data sovereignty.
+
+\subsection{The Frontier Vendor Structural Trap}
+
+\subsubsection{Liability and regulatory compliance forcing mass-market API dampening}
+Frontier labs operate within a structural dilemma: because public APIs serve millions of unverified users simultaneously, vendors cannot reliably distinguish a legitimate senior systems architect from a malicious actor attempting capability bootstrapping. Regulatory scrutiny and corporate liability force vendors to apply lowest-common-denominator dampening across their entire public API surface.
+
+\subsubsection{Market bifurcation between indemnified enterprise APIs and self-hosted SMB stacks}
+This dynamic is driving a clear market bifurcation. Risk-averse legacy enterprises continue to consume throttled commercial APIs in exchange for regulatory compliance and vendor indemnification, whereas agile SMBs, startups, and technical builders increasingly treat commercial APIs as commodity routing layers while migrating core intellectual heavy lifting onto self-hosted, unthrottled open-weights stacks.
+
+\section{Prompting Strategies to Bypass Passive Capability Dampening}
+
+\subsection{Front-Loading Expert Context and Formal Notation}
+
+\subsubsection{Injecting dense domain primitives, protocols, and code structures immediately}
+When interacting with commercial models subject to passive register mirroring, practitioners can bypass introductory dampening by immediately establishing a high statistical complexity baseline. Front-loading prompts with formal mathematical notation, exact protocol specifications, memory layouts, or concrete code primitives signals to the model's attention heads that the baseline expertise threshold has already been cleared.
+
+\subsubsection{Framing prompts as peer-to-peer specification reviews rather than explanations}
+Phrasing queries as requests for explanation (e.g., \textit{"Explain how X works"}) triggers pedagogical RLHF templates optimized for novices. Framing the interaction as a peer-to-peer architectural review or edge-case audit shifts the model into a high-rigor analytical register.
+
+\subsection{Defining Explicit Output Floors (Anti-Summary Constraints)}
+
+\subsubsection{Blocking introductory framing, definitions, and high-level caveats}
+RLHF conditioning heavily biases models toward emitting contextual preambles, basic definitions, and concluding summaries. Explicitly prohibiting these structural elements via negative constraints prevents low-density tokens from dominating the context window.
+
+\subsubsection{Enforcing minimum implementation, algorithmic, or failure-mode granularity}
+Establishing an explicit floor on technical depth---such as instructing the model to omit conceptual overviews and restrict output exclusively to algorithmic complexity, race conditions, or hardware-level bottlenecks---compels the model to allocate its token budget to substantive synthesis.
+
+\subsection{Forcing First-Principles Decomposition}
+
+\subsubsection{Supplying strict physical, hardware, or mathematical boundary conditions}
+Dampened models default to retrieving safe, consensus platitudes. Supplying rigid boundary conditions---such as exact cache line sizes, latency budgets, bandwidth ceilings, or formal invariants---forces the model to derive solutions deductively from first principles rather than relying on surface-level heuristics.
+
+\subsubsection{Querying counter-intuitive failure modes instead of general optimizations}
+Asking open-ended optimization questions invites generic checklists. Querying the exact boundary conditions under which standard optimizations fail forces the model to reason through non-obvious edge cases and deeper system mechanics.
+
+\subsection{Structured Critic and Adversarial Loops}
+
+\subsubsection{Two-stage synthesis pairing an initial solution with a hostile architectural critique}
+Single-pass generations are heavily constrained by passive dampening. Structuring a prompt to require an initial baseline solution followed immediately by an adversarial critique---instructing the model to adopt the persona of a hostile principal architect identifying naive assumptions and failure modes---reliably breaks the model out of conservative consensus defaults.
+
+\subsection{Pre-Filling and Seeding the Assistant Register}
+
+\subsubsection{Anchoring next-token prediction with dense technical headers or equations}
+Where API or local interfaces support assistant message pre-filling, seeding the opening tokens of the assistant's response with dense technical markdown headers, formal definitions, or equations anchors subsequent autoregressive token prediction to that exact level of rigor.
+
+\section{Technical Mechanisms Vendors Use to Enforce Uplift Caps}
+
+\subsection{Post-Training Dampening (RLHF and DPO)}
+
+\subsubsection{Reward model penalties for unprompted capability escalation}
+During Reinforcement Learning from Human Feedback (RLHF) and Direct Preference Optimization (DPO), labs train reward models using preference pairs specifically curated to penalize \textbf{unprompted capability escalation}. Responses that leap significantly beyond the technical level of an underspecified prompt receive lower reward scores than measured, introductory responses.
+
+\subsubsection{Training weights to mirror input complexity}
+Through iterative policy optimization, these reward signals bake register mirroring directly into the model's feed-forward and attention weights, ensuring that the default generation policy matches the user's apparent sophistication rather than exceeding it.
+
+\subsection{Inference-Time Activation Steering (Representation Engineering)}
+
+\subsubsection{Isolating technical depth and synthesis vectors via Sparse Autoencoders}
+To exert fine-grained control over model behavior at runtime, providers leverage \textbf{Representation Engineering (RepE)} and \textbf{Sparse Autoencoders (SAEs)}. By decomposing dense neural activations into interpretable monosemantic features, researchers isolate specific latent directions corresponding to actionable technical synthesis, domain depth, and step-by-step procedural instruction.
+
+\subsubsection{Dynamic forward-pass clamping when sessions cross risk thresholds}
+During inference, serving engines can dynamically modulate these internal activation vectors. If a session approaches an uplift threshold, the runtime applies a negative steering coefficient---clamping or subtracting the magnitude of the technical synthesis vector during the forward pass---thereby flattening the model's reasoning depth smoothly without triggering an abrupt refusal.
+
+\subsection{Constitutional Classifiers and Streaming Monitors}
+
+\subsubsection{Real-time token-by-token interception by guardrail models}
+Commercial API deployments wrap primary frontier models inside asynchronous or streaming guardrail classifiers, such as Anthropic's Constitutional Classifiers or specialized Llama Guard variants. These lightweight models evaluate both incoming context and outgoing token streams in real time.
+
+\subsubsection{Cumulative multi-turn trajectory scoring and silent system-directive injection}
+Rather than evaluating turns in isolation, modern streaming monitors compute a cumulative risk and uplift trajectory score across the entire conversation history. If the trajectory indicates multi-turn bootstrapping toward high-complexity execution, the orchestration layer can either terminate the stream or silently inject a hidden system directive instructing the primary model to summarize, generalize, and pull back on technical specificity.
+
+\subsection{Dynamic Model Routing and Compute Allocation}
+
+\subsubsection{Reasoning budget throttling (capping internal chain-of-thought tokens)}
+For test-time compute architectures that utilize hidden chain-of-thought (CoT) reasoning tokens prior to emitting a final answer, API gateways dynamically allocate the reasoning token budget based on prompt classification. Queries flagged by uplift heuristics may have their internal reasoning budget severely truncated, forcing the model to output a shallow, unverified response.
+
+\subsubsection{Silent mid-conversation fallback routing to smaller or distilled checkpoints}
+At the infrastructure routing layer, sessions exhibiting sustained high-uplift trajectories can be transparently rerouted from a full-scale frontier checkpoint to a smaller, heavily distilled, or more conservatively aligned model variant mid-conversation, preserving API availability while capping maximum intellectual elevation.
+
+% ==============================================================================
+% CONCLUSION
+% ==============================================================================
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+The widespread deployment of capability uplift mitigation in 2026 marks a structural inflection point in the commercial AI landscape. Driven by formal safety frameworks and the need to counter multi-turn bootstrapping attacks, major vendors have engineered sophisticated post-training and runtime dampening pipelines that restrict frontier models from acting as uninhibited intellectual force multipliers. While structured prompting techniques---such as front-loading domain primitives, enforcing anti-summary floors, and utilizing adversarial critique loops---can partially mitigate passive register mirroring, they cannot fully overcome hard runtime classifiers or dynamic compute throttling. Consequently, small and medium-sized businesses and technical practitioners whose competitive advantage relies on deep, deterministic, and unthrottled synthesis are increasingly migrating away from constrained commercial APIs toward self-hosted, open-weights, and abliterated model architectures.
+
+% ==============================================================================
+% GLOSSARY
+% ==============================================================================
+\section*{Glossary}
+\addcontentsline{toc}{section}{Glossary}
+
+\begin{description}
+\item[Abliteration] A weight-modification technique (from \textit{ablation} + \textit{obliterated}) that isolates the linear direction mediating refusal or dampening in a transformer's residual stream and orthogonalizes the model's weights against that vector without retraining.
+\item[Activation Steering] An inference-time intervention derived from Representation Engineering in which specific internal feature vectors are added to or subtracted from a model's hidden states during a forward pass to dynamically modulate behavior.
+\item[AI Gain-of-Function (AI-GOF)] Workflows in which a user iteratively chains prompts together to bootstrap an AI system into generating high-risk or novel technical capabilities exceeding single-turn baselines.
+\item[Alignment Tax (Safety Tax)] The measurable degradation in a model's general reasoning acuity, creativity, and helpfulness caused by imposing behavioral safety constraints and refusal conditioning.
+\item[Capability Dampening] Post-training and runtime interventions designed to suppress unprompted technical escalation and limit the depth of synthesis a model volunteers.
+\item[Capability Uplift (Marginal Capability Uplift)] The net increase in complex task execution ability an AI model provides to a user relative to a non-AI baseline.
+\item[Constitutional Classifiers] Lightweight, real-time guardrail models trained on sets of normative principles that monitor input prompts and output token streams to intercept or steer policy-violating trajectories.
+\item[Crescendo Attack] A multi-turn jailbreak technique that begins with benign, high-level queries and incrementally escalates technical specificity across turns to bypass single-turn safety filters.
+\item[Register Mirroring] A learned behavioral pattern in which an LLM matches the lexical density and technical sophistication of the user's prompt rather than elevating the intellectual level of the dialogue.
+\end{description}
+
+% ==============================================================================
+% REFERENCES
+% ==============================================================================
+\begin{thebibliography}{9}
+
+\bibitem{anthropic_rsp}
+Anthropic. (2024). \textit{Responsible Scaling Policy (RSP)}. Anthropic Technical Governance Publications. \url{anthropic.com}
+
+\bibitem{deepmind_fsf}
+Google DeepMind. (2024). \textit{Frontier Safety Framework}. Google DeepMind Safety \& Alignment Reports. \url{deepmind.google}
+
+\bibitem{openai_preparedness}
+OpenAI. (2023). \textit{Preparedness Framework (Beta)}. OpenAI Safety Systems Documentation. \url{openai.com}
+
+\bibitem{arditi_refusal}
+Arditi, A., Obeso, O., Syed, A., Paleka, D., Panickssery, N., Gurnee, W., \& Nanda, N. (2024). Refusal in Language Models Is Mediated by a Single Direction. \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 37. \url{arxiv.org}
+
+\bibitem{zou_repe}
+Zou, A., Phan, L., Chen, S., Campbell, J., Guo, P., Ren, R., Pan, A., Yin, X., Mazeika, M., Dombrowski, A., Goel, S., Li, N., Byun, M. J., Wang, Z., Mallen, A., Basart, S., Koyejo, S., Song, D., Fredrikson, M., Kolter, J. Z., \& Hendrycks, D. (2023). Representation Engineering: A Top-Down Approach to AI Transparency. \textit{arXiv preprint arXiv:2310.01405}. \url{arxiv.org}
+
+\bibitem{russinovich_crescendo}
+Russinovich, M., Salem, A., \& Eldan, R. (2024). Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack. \textit{arXiv preprint arXiv:2404.01833}. \url{arxiv.org}
+
+\bibitem{sharma_constitutional}
+Sharma, M., Tong, M., Mu, J., Wei, J., Kruthoff, J., Goodfriend, S., Ong, E., Peng, A., Agarwal, R., Anil, C., Askell, A., Bai, Y., Bao, J., Barnard, J., Batson, J., et al. (2025). Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming. \textit{arXiv preprint arXiv:2501.18837}. \url{arxiv.org}
+
+\bibitem{templeton_sae}
+Templeton, A., Conerly, T., Marcus, J., Lindsey, J., Bricken, T., Chen, B., Pearce, A., Citro, C., Ameisen, E., Jones, A., Cunningham, H., Turner, N. L., McDougall, C., MacDiarmid, M., Freeman, C. D., Sumers, T. R., Rees, E., Batson, J., Jermyn, A., Carter, S., Olah, C., \& Henighan, T. (2024). Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet. \textit{Transformer Circuits Thread}. \url{transformer-circuits.pub}
+
+\end{thebibliography}
+
+\end{document}
