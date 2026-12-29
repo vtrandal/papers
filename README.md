@@ -32,7 +32,7 @@ Commercial AI models answer the question asked and no longer raise the work abov
 - [Read the PDF](From-Moats-to-the-Macro-Factory-An-Assessment-of-Three-Papers-and-the-Vision-They-State.pdf)
 - [LaTeX source](From-Moats-to-the-Macro-Factory-An-Assessment-of-Three-Papers-and-the-Vision-They-State.tex)
 
-This paper assesses the three papers above and the vision they state. It finds that the three papers state one vision and fit together, that they pull against each other in two places (harnesses and evidence), and that they do not yet demonstrate the vision. It closes the tension about harnesses: the factory harness is not the moat, and the durable assets are the backlogs, the prompt pairs and the product catalog with its acceptance criteria. It then says what a demonstration requires.
+This paper assesses the three papers above and the vision they state. It finds that the three papers state one vision and fit together, that they pull against each other in two places (harnesses and evidence), and that they do not yet demonstrate the vision. It closes the tension about harnesses for the architecture: the factory harness is not the moat, and the durable assets are the backlogs, the prompt pairs and the acceptance criteria. It leaves that tension open for the business: the assets a customer-specific software factory accumulates belong to the customer, so what protects the author's business in customer-specific software factories is not yet decided. It then says what a demonstration requires, including that Pilot #1 is made with an unchanged factory harness and that its cost and the author's decisions are recorded. This version was revised after review by three LLMs.
 
 ## Rebuilding the online editions
 
