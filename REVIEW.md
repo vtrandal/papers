@@ -15,7 +15,7 @@ Earlier reviews of my documents came back with wording changes, requests for mor
    - `The-Erosion-and-Migration-of-Moats-in-the-Era-of-Frontier-AI.tex`
    - `Capability-Uplift-Mitigation-Inference-Time-Dampening-and-the-Enterprise-Shift-to-Open-Weights-Architectures.tex`
    - `The-Macro-Factory-as-a-Structural-Workaround-for-Capability-Uplift-Mitigation.tex`
-3. `docs/rationale/rationale.tex` on `main` of my private repository `vtrandal/pipeline`, only if you need it to check a claim. Section 6 of the paper states my position, and *Rationale* is where that position comes from. If you cannot reach that repository, say so in your review and judge Section 6 from the three papers alone.
+3. `docs/rationale/rationale.tex` on `main` of my private repository `vtrandal/pipeline`. Section 6 of the paper states my position, and *Rationale* is where that position comes from. If you cannot read that file, stop and tell me. Do not write a review.
 
 ## What I am asking
 
