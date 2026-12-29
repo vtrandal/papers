@@ -47,7 +47,7 @@
 \begin{minipage}{0.9\textwidth}
 \raggedright
 \setlength{\parskip}{0.6em}
-\textbf{Abstract.} This paper assesses three papers that the author published at papers.vtrandal.com in December 2026: a paper on the erosion and migration of moats, a paper on capability uplift mitigation, and a paper on the macro factory. The question is whether the three papers, read in sequence, demonstrate the author's vision. The assessment finds that the three papers state one vision and fit together. The moats paper says where value goes as models make software cheap: to clarity of intent, to verification and trust, and to operational context. The capability uplift paper names what a builder cannot rely on: a commercial model that raises the work on its own initiative. The macro factory paper gives the author's answer: the author states intent at a high level, and machines do the rest. The three papers do not yet demonstrate the vision, because nothing in the present plan for the macro factory has run. The assessment also finds two places where the papers pull against each other. First, the moats paper says that agentic harnesses and codebases evaporate as moats and advises builders not to build scaffolding around the limitations of current models, while the macro factory contains a factory harness, is presented as a workaround, and leads to a line of business in customer-specific software factories. Second, the capability uplift paper states vendor mechanisms as fact without one citation in its body, while the macro factory paper, which cites it, says that no vendor documents a general limit on depth. This paper closes the first tension and states the result as the author's position. The factory harness is not the moat, because an LLM writes the factory harness from a backlog. The macro factory treats code as cheap at every level, which is the moats paper's own finding. The durable assets are the backlogs, the prompt pairs and the product catalog with its acceptance criteria, and each of them matches a moat that the moats paper says hardens. The second tension can be closed only by revising the capability uplift paper so that each of its claims is marked as documented, reported or hypothesis. A demonstration of the vision requires three things: the exit test of the trivial software factory, Pilot~\#1 made by a software factory, and a paper on content creation.
+\textbf{Abstract.} This paper assesses three papers that the author published at papers.vtrandal.com in December 2026: a paper on the erosion and migration of moats, a paper on capability uplift mitigation, and a paper on the macro factory. The question is whether the three papers, read in sequence, demonstrate the author's vision. The assessment finds that the three papers state one vision and fit together. The moats paper says where value goes as models make software cheap: to clarity of intent, to verification and trust, and to operational context. The capability uplift paper names what a builder cannot rely on: a commercial model that raises the work on its own initiative. The macro factory paper gives the author's answer: the author states intent at a high level, and machines do the rest. The three papers do not yet demonstrate the vision, because nothing in the present plan for the macro factory has run. The assessment also finds two places where the papers pull against each other. First, the moats paper says that agentic harnesses and codebases evaporate as moats and advises builders not to build scaffolding around the limitations of current models, while the macro factory contains a factory harness, is presented as a workaround, and leads to a line of business in customer-specific software factories. Second, the capability uplift paper states vendor mechanisms as fact without one citation in its body, while the macro factory paper, which cites it, says that no vendor documents a general limit on depth. This paper closes the first tension for the architecture and states that result as the author's position. The factory harness is not the moat, because an LLM writes the factory harness from a backlog. The macro factory treats code as cheap at every level, which is the moats paper's own finding. The durable assets are the backlogs, the prompt pairs and the acceptance criteria, and each of them matches a moat that the moats paper says hardens. The product catalog verifies what a software factory has been proven to build, and it becomes a moat only when the use of real customers feeds it. The first tension stays open for the business. The assets that a customer-specific software factory accumulates belong to the customer after delivery. They protect the customer and not the author's business, so what protects the author's business in customer-specific software factories is not yet decided. The second tension can be closed only by revising the capability uplift paper so that each of its claims is marked as documented, reported or hypothesis. A demonstration of the vision requires three things: the exit test of the trivial software factory, Pilot~\#1 made by a software factory, and a paper on content creation. Pilot~\#1 demonstrates the vision only if it is made with the factory harness that passed the exit test, unchanged, and only if the token cost, the runtime and the author's decisions per user story are recorded.
 \end{minipage}
 \end{titlepage}
 
@@ -64,11 +64,13 @@ This paper answers that question. It does not review each paper separately as a 
 
 \begin{itemize}
   \item \textbf{The three papers state one vision and fit together.} Section~\ref{sec:vision} states the vision, Section~\ref{sec:each} says what each paper contributes, and Section~\ref{sec:fit} shows how the papers fit.
-  \item \textbf{The papers pull against each other in two places.} Section~\ref{sec:tensions} describes a tension about harnesses and a tension about evidence. Section~\ref{sec:closing} closes the tension about harnesses.
+  \item \textbf{The papers pull against each other in two places.} Section~\ref{sec:tensions} describes a tension about harnesses and a tension about evidence. Section~\ref{sec:closing} closes the tension about harnesses for the architecture and leaves it open for the business in customer-specific software factories.
   \item \textbf{The papers state the vision and do not yet demonstrate it.} Section~\ref{sec:demo} says what a demonstration requires.
 \end{itemize}
 
 This paper is written for review. The three papers are public. Several statements in this paper rest on documents in the author's private pipeline repository, chiefly the document \textit{Rationale}, and those documents are cited by repository and path \cite{rationale}.
+
+This version of the paper was revised after review. Three LLMs reviewed the first version on December 29, 2026: ChatGPT, Gemini through Antigravity, and Grok. ChatGPT and Gemini, working separately, found fault in the same two places. In Section~\ref{sec:assets}, ChatGPT found that a product catalog which grows from the author's own examples gives regression coverage and no competitive barrier, and Gemini found that the assets named there belong to the customer and so do not protect the author's business. In Section~\ref{sec:pilot}, both found that Pilot~\#1 was not required to be made with an unchanged factory harness. Gemini also found that Section~\ref{sec:pilot} asked for no record of cost or of the author's effort. Grok found no fault when it reviewed the paper alone, and it confirmed all of these findings when it was shown them. The findings are accepted, because each one would change a decision, and Sections~\ref{sec:assets} and~\ref{sec:pilot} now state them.
 
 \section{The Vision}
 \label{sec:vision}
@@ -211,7 +213,7 @@ Against this, the macro factory paper describes three things:
   \item a long-term line of business, customer-specific software factories, in which what is delivered to a customer is a software factory together with its factory harness.
 \end{itemize}
 
-A reader can fairly ask three questions. If harnesses evaporate as moats, why build one? If a workaround for a model weakness becomes technical debt, why is the macro factory not technical debt? If software factories make codebases cheap to replicate, what does a customer buy when the customer buys a software factory? Section~\ref{sec:closing} answers all three.
+A reader can fairly ask four questions. If harnesses evaporate as moats, why build one? If a workaround for a model weakness becomes technical debt, why is the macro factory not technical debt? If software factories make codebases cheap to replicate, what does a customer buy when the customer buys a software factory? And if what the customer buys is not code, what keeps a competitor from selling customer-specific software factories as well? Section~\ref{sec:closing} answers the first three questions. It leaves the fourth question open and says why.
 
 \subsection{The Tension About Evidence}
 
@@ -228,7 +230,7 @@ The tension about evidence can therefore be closed in one way, and this paper do
 \section{Closing the Harness Tension}
 \label{sec:closing}
 
-This section states the reconciliation as the author's position. Each part rests on a statement in the author's papers or in the pipeline repository. The last subsection is different: it is a finding of this assessment about where the macro factory remains exposed.
+This section states the reconciliation as the author's position. Each part rests on a statement in the author's papers or in the pipeline repository. Two parts are different, because they are findings of this assessment and not statements of the author's position. The first is the last part of Section~\ref{sec:assets}, on what protects the author's business in customer-specific software factories. The second is the last subsection, on where the macro factory remains exposed.
 
 \subsection{Two Different Things Are Called a Harness}
 
@@ -245,6 +247,7 @@ The author does not write the factory harness. An LLM writes it, from a backlog 
 This is not a concession. It is the moats paper's finding applied to the author's own work. The moats paper says that any barrier made solely of code is being erased. The macro factory is built on the same premise at every level: machines write the code, the code is cheap, and the code can be regenerated when the statement of intent improves. A software factory is produced from a prompt pair. A factory harness is produced from a backlog. Neither is treated as an asset to defend.
 
 \subsection{The Durable Assets Match the Moats That Harden}
+\label{sec:assets}
 
 What is durable in the macro factory is what the author supplies and what use accumulates. The following table matches each such asset to a moat that the moats paper says hardens.
 
@@ -258,7 +261,7 @@ Moat that hardens & Matching asset \\
 \midrule
 Intent, taste and problem selection & The backlogs of user stories and the prompt pairs. A backlog that the author has worked through is one the author can open in front of a customer. \\
 \addlinespace
-System of record and proprietary feedback loops & The product catalog. It grows with every backlog the software factory builds, and each revision of the software factory is kept only if nothing built before has broken. \\
+System of record and proprietary feedback loops & The product catalog, in part. The product catalog records what the software factory has been proven to build, and each revision of the software factory is kept only if nothing built before has broken. That is verification. The moat that the moats paper describes is live operational data from real use. A product catalog grown from the author's own examples is not that. A product catalog that the use of real customers feeds comes closer, and it belongs to the customer whose use feeds it. \\
 \addlinespace
 Deterministic verification and trust & The acceptance criteria, held where no agent can read them, and the rule that no agent judges its own work. \\
 \addlinespace
@@ -269,9 +272,20 @@ Compute and energy scale & None. The author's GPUs lower the cost of running the
 \end{tabularx}
 \end{table}
 
-This answers the question of what a customer buys. A customer who buys a customer-specific software factory is not buying code that cannot be copied. The customer is buying backlogs that state the customer's intent precisely, a product catalog that records everything the customer's software factory has been proven to build, and acceptance criteria that keep that proof honest \cite{rationale}. Those assets grow with use, and a competitor cannot regenerate them from a model.
+This answers the question of what a customer buys. A customer who buys a customer-specific software factory is not buying code that cannot be copied. The customer is buying backlogs that state the customer's intent precisely, a product catalog that records everything the customer's software factory has been proven to build, and acceptance criteria that keep that proof honest \cite{rationale}. Those assets grow as the customer uses the software factory, and a competitor cannot regenerate them from a model.
 
-One part of the moats paper's hardening layer is not matched. The moats paper pairs deterministic verification with liability: the willingness to bear legal accountability for outcomes. The macro factory supplies verification. Nothing in the three papers or in the pipeline repository addresses liability.
+Those assets belong to the customer. After delivery they accumulate on the customer's side, and they protect the customer's business. They do not protect the author's business. The table in this section shows that the author's work holds assets of the kinds that harden. It does not show what keeps a competitor from selling customer-specific software factories as well. This is a finding of this assessment, made in review, and it is not a statement of the author's position.
+
+The moat of the fourth line of the business is therefore open. \textit{Rationale} says what the fourth line of the business delivers: a customer-specific software factory together with its factory harness. It credits the bootstrap layer and the factory harness for the author's ability to produce one \cite{rationale}. Neither of those is a moat. The bootstrap layer begins as a single LLM working with the author, and an LLM writes the factory harness from a backlog, so a competitor can obtain both. Two candidates for the moat remain, and each matches a moat that the moats paper says hardens. This paper names the two candidates and does not choose between them, because the choice is a decision about the business and the author has not made it.
+
+\begin{itemize}
+  \item \textbf{The author's own prompt pairs and worked backlogs.} These stay with the author after a customer-specific software factory is delivered, and they accumulate from one customer to the next. They match the moat of intent, taste and problem selection.
+  \item \textbf{Continued operation and verification.} If the author goes on operating and regression-testing a customer's software factory after delivery, the author holds the verification that the customer relies on. That matches the moat of deterministic verification and trust.
+\end{itemize}
+
+A customer-specific software factory that is delivered once and handed over leaves the author with the first candidate only.
+
+One part of the moats paper's hardening layer is not matched. The moats paper pairs deterministic verification with liability: the willingness to bear legal accountability for outcomes. The macro factory supplies verification. Nothing in the three papers or in the pipeline repository addresses liability. If the author takes the second candidate above, continued operation and verification, liability is the question that comes with it.
 
 \subsection{The Macro Factory Meets the Moats Paper's Own Test}
 
@@ -308,10 +322,25 @@ The first demonstration is the exit test. The bootstrap layer writes the factory
 Passing the exit test demonstrates one part of the vision: an LLM can write the factory harness from a statement of intent, and the plumbing of the multilevel factory works. It does not demonstrate that any software factory can build software, because the trivial software factory only fills in templates.
 
 \subsection{Pilot \#1 Made by a Software Factory}
+\label{sec:pilot}
 
 The second demonstration is the one that shows the vision. Pilot~\#1 is the first story turned into a video: the story of the internet, made with the minimal software factory and not by hand. The publication of that video is the launch of the business \cite{launch}.
 
 Pilot~\#1 needs a prompt pair for a software factory that builds software, and that prompt pair does not exist yet. Whether it names design before code is still open \cite{rationale}. Pilot~\#1 is also where the author's claim about productivity can first be measured. A measure has been proposed and not settled: the number of the author's decisions per user story delivered \cite{path}.
+
+Publishing a video is not enough to demonstrate the vision. Pilot~\#1 demonstrates the vision only on two conditions.
+
+\textbf{The first condition is that the factory harness is unchanged.} \textit{Rationale} states the claim \cite{rationale}:
+
+\begin{quote}
+A better prompt pair gives a better software factory, and the factory harness stays the same.
+\end{quote}
+
+\textit{Rationale} also states the one condition on which that claim holds: every software factory is started the same way and reports its results the same way. And it lists the claim among the matters that are not settled, with the words ``intended, not yet shown'' \cite{rationale}. Pilot~\#1 is the first test of the claim, because Pilot~\#1 is the first time the prompt pair changes. So the factory harness that passed the exit test must create the minimal software factory from the new prompt pair with no change to the factory harness, and Operate and Regress must then run on the minimal software factory as they ran on the trivial software factory. If the factory harness has to be changed to make Pilot~\#1, the video can still be published, but the change has to be reported as a result: the claim failed its first test. The exit test is then run again on the changed factory harness, which is the reason the trivial software factory is kept \cite{rationale}.
+
+\textbf{The second condition is that the cost and the author's effort are recorded.} A video that is produced only after heavy steering by the author, or at a cost in tokens that no business could bear, would look like a demonstration and would show the opposite: the machines did not do the rest. So the run that makes Pilot~\#1 must record three figures: the total token cost, the runtime, and the number of the author's decisions per user story delivered. The first two figures test the moats paper's premise that the cost of building software falls toward the cost of running a model \cite{moats}. The third figure is the measure already proposed for the author's claim about productivity \cite{path}.
+
+One reviewer proposed going further: a threshold, set before the run, that the three figures must stay under for Pilot~\#1 to pass. The pipeline repository sets a time limit of one week for the exit test, and it records no threshold of time, cost or effort for Pilot~\#1 \cite{rationale,launch}. Whether to set a threshold, and at what level, is the author's decision. A threshold counts only if it is set before the run.
 
 \subsection{A Paper on Content Creation}
 
@@ -319,17 +348,19 @@ Content creation is the target that drives everything else, and no paper on the 
 
 \subsection{What a Demonstration Would Still Leave Open}
 
-A demonstration of the way of building is not a demonstration of the business. The pipeline repository records two points that Pilot~\#1 would not settle \cite{path}. The market for customer-specific software factories is untested: the author has not yet shown that a customer will pay for a software factory of the customer's own and not only for the software it builds. And narrated, illustrated video is a crowded format in which income takes time.
+A demonstration of the way of building is not a demonstration of the business. The pipeline repository records two points that Pilot~\#1 would not settle \cite{path}. The market for customer-specific software factories is untested: the author has not yet shown that a customer will pay for a software factory of the customer's own and not only for the software it builds. And narrated, illustrated video is a crowded format in which income takes time. Section~\ref{sec:assets} adds a third point: what protects the author's business in customer-specific software factories is not decided.
 
 \section{Conclusion}
 
 The three papers at papers.vtrandal.com state one vision and fit together. The moats paper says that value moves from engineering effort to clarity of intent, verification and context. The capability uplift paper says that a builder cannot rely on a commercial model to raise the work. The macro factory paper says how one person builds anyway: the author states intent at a high level, and machines do the rest. The macro factory does most of what the moats paper tells a builder to do, and it contains both of the capability uplift paper's workarounds in a standing form.
 
-The papers pull against each other in two places. The tension about harnesses is closed in this paper, as the author's position. A factory harness is not an agentic harness, and it is not the moat: an LLM writes it from a backlog. The macro factory treats code as cheap at every level, which is the moats paper's own finding. The durable assets are the backlogs, the prompt pairs and the product catalog with its acceptance criteria, and each matches a moat that the moats paper says hardens. The macro factory was built for the limit on the author's attention and not to patch a model weakness, so it does not become technical debt when models improve. Two parts of it, the orchestration loops and the tooling for design before code, remain exposed to absorption by vendors, and liability is not addressed anywhere.
+The papers pull against each other in two places. The tension about harnesses is closed in this paper for the architecture, as the author's position. A factory harness is not an agentic harness, and it is not the moat: an LLM writes it from a backlog. The macro factory treats code as cheap at every level, which is the moats paper's own finding. The durable assets are the backlogs, the prompt pairs and the acceptance criteria, and each matches a moat that the moats paper says hardens. The product catalog verifies what a software factory has been proven to build, and it becomes a moat only when the use of real customers feeds it. The macro factory was built for the limit on the author's attention and not to patch a model weakness, so it does not become technical debt when models improve. Two parts of it, the orchestration loops and the tooling for design before code, remain exposed to absorption by vendors, and liability is not addressed anywhere.
+
+The tension about harnesses is not closed for the business. The assets that a customer-specific software factory accumulates belong to the customer after delivery, and they protect the customer and not the author's business. What protects the author's business in customer-specific software factories is open. Two candidates are named in Section~\ref{sec:assets}: the author's own prompt pairs and worked backlogs, and continued operation and verification of a customer's software factory after delivery. The choice between them is the author's, and it has not been made.
 
 The tension about evidence is not closed. The capability uplift paper states vendor mechanisms as fact without sources, and it has to be revised so that each claim is marked as documented, reported or hypothesis.
 
-The papers do not yet demonstrate the vision. A demonstration requires the exit test of the trivial software factory, then Pilot~\#1 made by a software factory, and a paper on content creation. The practical finding of this assessment is where the author's effort belongs: on backlogs, prompt pairs, acceptance criteria and the product catalog, and on getting the macro factory to run.
+The papers do not yet demonstrate the vision. A demonstration requires the exit test of the trivial software factory, then Pilot~\#1 made by a software factory, and a paper on content creation. Pilot~\#1 counts as a demonstration only if the factory harness that passed the exit test makes it unchanged, and only if the token cost, the runtime and the author's decisions per user story are recorded. Whether those figures must stay under a threshold set before the run is the author's decision. The practical finding of this assessment is where the author's effort belongs: on backlogs, prompt pairs, acceptance criteria and the product catalog, and on getting the macro factory to run.
 
 \section*{Glossary}
 \addcontentsline{toc}{section}{Glossary}
