@@ -26,6 +26,14 @@ This paper describes how commercial AI vendors moved beyond refusing prohibited 
 
 Commercial AI models answer the question asked and no longer raise the work above the level of the request. This paper shows why the macro factory, a multilevel software factory, works around that: intent is stated at a high level as backlogs of user stories and a prompt pair, a software factory refines a modular design before writing any code, the factory harness makes the software factory better through Create, Operate and Regress, and no agent judges its own work.
 
+## From Moats to the Macro Factory: An Assessment of Three Papers and the Vision They State
+
+- [Read online](From-Moats-to-the-Macro-Factory-An-Assessment-of-Three-Papers-and-the-Vision-They-State.html) (best for phones and for listening)
+- [Read the PDF](From-Moats-to-the-Macro-Factory-An-Assessment-of-Three-Papers-and-the-Vision-They-State.pdf)
+- [LaTeX source](From-Moats-to-the-Macro-Factory-An-Assessment-of-Three-Papers-and-the-Vision-They-State.tex)
+
+This paper assesses the three papers above and the vision they state. It finds that the three papers state one vision and fit together, that they pull against each other in two places (harnesses and evidence), and that they do not yet demonstrate the vision. It closes the tension about harnesses: the factory harness is not the moat, and the durable assets are the backlogs, the prompt pairs and the product catalog with its acceptance criteria. It then says what a demonstration requires.
+
 ## Rebuilding the online editions
 
 Each HTML page is generated from its paper's LaTeX source. After editing a paper, run the converter on it, for example:

@@ -1,0 +1,374 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage[margin=1in]{geometry}
+\usepackage[none]{hyphenat}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdfauthor={Vincent Randal}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\newcommand{\doctitle}{From Moats to the Macro Factory}
+\newcommand{\docsubtitle}{An Assessment of Three Papers and the Vision They State}
+\newcommand{\docdate}{December 29, 2026}
+\hypersetup{pdftitle={\doctitle: \docsubtitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{Randal, V.}
+\fancyhead[R]{From Moats to the Macro Factory}
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{\docdate}
+\setlength{\headheight}{14pt}
+% ragged right in the table of contents, since hyphenation is off
+\makeatletter
+\renewcommand{\@tocrmarg}{2.55em plus 1fil}
+\makeatother
+
+\begin{document}
+\raggedright
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.3in}
+{\LARGE\bfseries \doctitle\par}
+\vspace{1em}
+{\large \docsubtitle\par}
+\vspace{2em}
+{\large Vincent Randal\par}
+\vspace{0.5em}
+{\docdate\par}
+\vspace{2em}
+\begin{minipage}{0.9\textwidth}
+\raggedright
+\setlength{\parskip}{0.6em}
+\textbf{Abstract.} This paper assesses three papers that the author published at papers.vtrandal.com in December 2026: a paper on the erosion and migration of moats, a paper on capability uplift mitigation, and a paper on the macro factory. The question is whether the three papers, read in sequence, demonstrate the author's vision. The assessment finds that the three papers state one vision and fit together. The moats paper says where value goes as models make software cheap: to clarity of intent, to verification and trust, and to operational context. The capability uplift paper names what a builder cannot rely on: a commercial model that raises the work on its own initiative. The macro factory paper gives the author's answer: the author states intent at a high level, and machines do the rest. The three papers do not yet demonstrate the vision, because nothing in the present plan for the macro factory has run. The assessment also finds two places where the papers pull against each other. First, the moats paper says that agentic harnesses and codebases evaporate as moats and advises builders not to build scaffolding around the limitations of current models, while the macro factory contains a factory harness, is presented as a workaround, and leads to a line of business in customer-specific software factories. Second, the capability uplift paper states vendor mechanisms as fact without one citation in its body, while the macro factory paper, which cites it, says that no vendor documents a general limit on depth. This paper closes the first tension and states the result as the author's position. The factory harness is not the moat, because an LLM writes the factory harness from a backlog. The macro factory treats code as cheap at every level, which is the moats paper's own finding. The durable assets are the backlogs, the prompt pairs and the product catalog with its acceptance criteria, and each of them matches a moat that the moats paper says hardens. The second tension can be closed only by revising the capability uplift paper so that each of its claims is marked as documented, reported or hypothesis. A demonstration of the vision requires three things: the exit test of the trivial software factory, Pilot~\#1 made by a software factory, and a paper on content creation.
+\end{minipage}
+\end{titlepage}
+
+{\setlength{\parskip}{0.2em}\small\tableofcontents}
+\clearpage
+
+\section{Introduction}
+
+Three papers by the author were published at papers.vtrandal.com on December 28 and 29, 2026. The first is \textit{The Erosion and Migration of Moats in the Era of Frontier AI}, called the moats paper here \cite{moats}. The second is \textit{Capability Uplift Mitigation, Inference-Time Dampening, and the Enterprise Shift to Open-Weights Architectures}, called the capability uplift paper here \cite{uplift}. The third is \textit{The Macro Factory as a Structural Workaround for Capability Uplift Mitigation}, called the macro factory paper here \cite{macrofactory}.
+
+The three papers were not planned as a series. The moats paper was written for entrepreneurs who must decide where to spend capital. The capability uplift paper describes a problem the author had met in daily work with commercial models. The macro factory paper was written to show how the author's software factory answers that problem. Once the three papers stood side by side, the author asked one question: does this sequence of papers demonstrate the author's vision?
+
+This paper answers that question. It does not review each paper separately as a preliminary step. It states the assessment directly and builds on the three papers from that assessment. The assessment has three parts, and each part is a finding of this paper:
+
+\begin{itemize}
+  \item \textbf{The three papers state one vision and fit together.} Section~\ref{sec:vision} states the vision, Section~\ref{sec:each} says what each paper contributes, and Section~\ref{sec:fit} shows how the papers fit.
+  \item \textbf{The papers pull against each other in two places.} Section~\ref{sec:tensions} describes a tension about harnesses and a tension about evidence. Section~\ref{sec:closing} closes the tension about harnesses.
+  \item \textbf{The papers state the vision and do not yet demonstrate it.} Section~\ref{sec:demo} says what a demonstration requires.
+\end{itemize}
+
+This paper is written for review. The three papers are public. Several statements in this paper rest on documents in the author's private pipeline repository, chiefly the document \textit{Rationale}, and those documents are cited by repository and path \cite{rationale}.
+
+\section{The Vision}
+\label{sec:vision}
+
+\subsection{The Vision in One Sentence}
+
+No one of the three papers states the vision whole. The sentence that states it is in the pipeline repository, and the macro factory paper quotes it \cite{rationale,macrofactory}:
+
+\begin{quote}
+I state intent at a high level, and machines do the rest.
+\end{quote}
+
+The vision is that one person who is clear about what is worth building can direct machines to build it, and can build a business that way. Read in sequence, the three papers supply the three claims that this vision needs.
+
+\begin{itemize}
+  \item \textbf{Where value goes.} When models can write the code, the cost of building software falls toward the cost of running a model. Value moves from engineering effort to clarity about what should exist, to verification that it works, and to the context and distribution that a model cannot generate for itself. This is the claim of the moats paper \cite{moats}.
+  \item \textbf{What a builder cannot rely on.} A builder cannot rely on a commercial model to raise the level of the work above the level of the request. This is the observation at the center of the capability uplift paper \cite{uplift}.
+  \item \textbf{How one person builds anyway.} The author states intent as backlogs of user stories and as a prompt pair, and a multilevel software factory acts on those statements. This is the claim of the macro factory paper \cite{macrofactory}.
+\end{itemize}
+
+\subsection{The Business That Follows from the Vision}
+
+The vision is not only a way of building software. It is the plan for a business. The goal recorded in the pipeline repository is to launch a business, with content creation as the concrete target that drives the macro factory, and with customer-specific software factories as the long-term goal \cite{rationale}. The business has four lines, in this order of priority:
+
+\begin{enumerate}
+  \item Content creation: stories on the author's websites, turned into illustrated, narrated videos.
+  \item Video plus radar sensor fusion.
+  \item Tools for content creation.
+  \item Customer-specific software factories.
+\end{enumerate}
+
+One person is attempting all four. The pipeline repository states the reason this is possible: the author's attention is the limit, so that attention is spent on saying what is wanted and why, and ``the macro factory is effectively a software engineer'' \cite{rationale}. A reader who wants to know whether the three papers demonstrate the vision should therefore ask two things: whether the papers show that the way of building works, and whether they show that the business built on it works.
+
+\section{What Each Paper Contributes}
+\label{sec:each}
+
+\subsection{The Moats Paper}
+
+The moats paper is written for entrepreneurs who must decide where to spend capital \cite{moats}. Its claim is that defensibility is not disappearing but migrating. The moats of the software era were made of engineering effort: proprietary interfaces, rigid workflows, orchestration middleware, mature codebases and large engineering organizations. A model can now reproduce each of these quickly and cheaply, so they stop protecting anything. Defensibility hardens at the two ends of the value stack. At the base it hardens in compute, capital and energy scale. At the edge it hardens in the system of record and proprietary feedback loops, in deterministic verification and liability, and in distribution and integration with the physical world.
+
+The moats paper draws one conclusion for builders. The bottleneck moves from how to build to what to accomplish, and the paper's conclusion states: ``Clarity of purpose, not engineering capacity, becomes the decisive competitive edge.''
+
+The moats paper supports its factual statements with eight references, each cited where it is used. It states its own limit: its payoff depends on the trajectory it describes holding.
+
+\subsection{The Capability Uplift Paper}
+
+The capability uplift paper describes a change in commercial models during 2026 \cite{uplift}. Its claim is that vendors went beyond refusing prohibited topics and began capping how much technical depth a model volunteers above the level the user shows. It names the resulting behavior register mirroring: the model matches the level of the request instead of raising it. It names causes, which are release gates tied to uplift evaluations, defenses against multi-turn attacks, and runtime throttling. It names mechanisms, which are penalties in post-training for unprompted escalation, activation steering, streaming classifiers that score a whole conversation, reduced reasoning budgets, and silent rerouting to smaller models. It names a consequence, which is that small and medium-sized businesses move to self-hosted open-weights models. It offers two workarounds: prompting strategies, and open-weights models run on hardware the user owns.
+
+The capability uplift paper has eight references and no citation in its body. Its references support background ideas: the vendors' safety frameworks, the finding that refusal is mediated by a single direction, representation engineering, the Crescendo multi-turn attack, constitutional classifiers and sparse autoencoders. The paper states no limit on its own claims.
+
+\subsection{The Macro Factory Paper}
+
+The macro factory paper gives the author's answer \cite{macrofactory}. The macro factory is a multilevel software factory. A software factory takes a backlog of user stories and produces a product. A factory harness creates, operates and regression-tests a software factory through three user stories: Create, Operate and Regress. A bootstrap layer, which starts as a single LLM working with the author, writes the factory harness from a backlog. Create produces a software factory from a prompt pair, so a better software factory comes from a better prompt pair. Design before code, which is the refinement of a modular design before any code is written, is what a better prompt pair asks a software factory to do.
+
+The paper's claim is that this structure never depended on a model to raise the work, and that this is why it works around capability uplift mitigation. The paper says that the macro factory was not designed as a workaround. The macro factory was designed so that one person can launch a business.
+
+The macro factory paper has fourteen references. Eight of them are documents in the author's private repositories, which a public reader cannot open. The paper states its own limits in a section of its own: nothing in the present plan has run, and the link to capability uplift mitigation is an argument and not a measurement.
+
+\subsection{The Three Papers Side by Side}
+
+The following table sets the three papers side by side.
+
+\begin{table}[htbp]
+\centering
+\caption{What each paper claims and what each paper rests on}
+\vspace{0.25cm}
+\begin{tabularx}{\textwidth}{>{\bfseries}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Paper & What it claims & What it rests on \\
+\midrule
+Moats paper & Defensibility migrates from code to intent, verification, operational context, scale and distribution. & Eight published sources, each cited in the body. \\
+\addlinespace
+Capability uplift paper & Vendors cap the depth a model volunteers, and businesses respond with prompting strategies and open-weights models. & The author's experience. Eight references for background ideas and no citation in the body. \\
+\addlinespace
+Macro factory paper & A multilevel software factory supplies the step up that a model no longer supplies. & The author's private design documents, four public sources, and earlier runs in October 2026. Nothing in the present plan has run. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{How the Three Papers Fit Together}
+\label{sec:fit}
+
+\subsection{The Sequence}
+
+Read in order, the three papers make one line of reasoning. The moats paper says where value is going. The capability uplift paper says what stands in the way for a builder who depends on commercial models. The macro factory paper says how the author builds anyway. The thread through all three is intent. The moats paper says the bottleneck moves to ``clarity of intent: identifying worthy problems, defining rigorous specifications, and orchestrating AI capabilities toward meaningful real-world outcomes.'' The macro factory paper is built on a rationale that begins with the words ``I state intent.''
+
+\subsection{Where the Moats Paper and the Macro Factory Paper Meet}
+
+The moats paper was not written about the macro factory, and it does not mention it. Even so, most of what the moats paper tells a builder to do, the macro factory does. The following table lists the points where the two papers meet.
+
+\begin{table}[htbp]
+\centering
+\caption{Where the moats paper and the macro factory paper meet}
+\vspace{0.25cm}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+What the moats paper says & What the macro factory does \\
+\midrule
+The bottleneck moves from how to build to what to accomplish. & The author supplies statements of intent and no code. Machines write the code at every level. \\
+\addlinespace
+Advantage comes from defining rigorous specifications. & Intent is stated as backlogs of user stories with acceptance criteria, and as a prompt pair. \\
+\addlinespace
+Individual architects amplified by agentic loops achieve the output of entire departments. & One person attempts four lines of business, with the macro factory acting as a software engineer. \\
+\addlinespace
+Durable value goes to architectures that wrap stochastic intelligence in deterministic verification. & No agent judges its own work. Acceptance criteria are held where no agent can read them, and Regress holds the software factory to every product it has built. \\
+\addlinespace
+Builders should design lightweight systems that improve as the models improve. & No orchestration loop contains a model. The model behind each agent is configuration, so a better model gives better results from the same statements of intent. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Where the Capability Uplift Paper and the Macro Factory Paper Meet}
+
+The capability uplift paper offers two workarounds, and the macro factory contains both in a standing form.
+
+The first workaround is prompting. The capability uplift paper tells a user to put expert context at the front of a prompt and to set a floor on depth. In the macro factory, the method prompt of the prompt pair names the method once, in published vocabulary, for every software factory that Create produces, and a backlog carries acceptance criteria. An agent in the macro factory never receives a casual request whose level it could mirror \cite{macrofactory}.
+
+The second workaround is open-weights models on hardware the user owns. In the macro factory, the model behind each agent is configuration, so an open model run locally can sit behind any one agent without a wholesale move away from commercial models. In the author's plan, the author's GPUs run open models locally to bring down what the macro factory costs to run \cite{rationale}. The macro factory needs this workaround only in its plain form. The capability uplift paper also describes abliterated models, from which refusal behavior has been removed. The macro factory does not depend on them, because the macro factory does not ask a model to raise the work in the first place.
+
+\subsection{One Disagreement That the Macro Factory Settles}
+
+The moats paper advises a builder to ride the capability curve of the frontier models. The capability uplift paper describes businesses moving away from the frontier vendors to self-hosted models. Read side by side, the two papers point a builder in opposite directions. The macro factory settles the matter by not choosing. Because the model behind each agent is configuration, the author can use a frontier model where it does the task best and an open model where it does not, and the acceptance criteria show which is which.
+
+\section{Where the Papers Pull Against Each Other}
+\label{sec:tensions}
+
+A careful reader of all three papers will find two places where the papers disagree. Neither is reconciled anywhere on the site.
+
+\subsection{The Tension About Harnesses}
+
+The moats paper says that harnesses and codebases stop being moats. In its section on middleware and agentic harnesses it says that as frontier vendors build state management, multi-agent coordination and code execution into their own platforms, ``standalone orchestration middleware is systematically absorbed and rendered redundant.'' Its summary table lists two layers as evaporating: middleware and agent harnesses, and codebases and feature velocity. For the second it gives this reason: generative software factories compress replication timelines from years to hours.
+
+The moats paper also gives advice that bears directly on the macro factory paper's title. It says: ``Builders must resist the instinct to over-engineer defensive scaffolding around current model limitations.'' It warns that architectures designed to patch over temporary model weaknesses turn into technical debt when the next model release solves the problem.
+
+Against this, the macro factory paper describes three things:
+
+\begin{itemize}
+  \item a factory harness, which is the middle level of the macro factory;
+  \item a structure that the paper's own title calls a workaround for a limitation of current models;
+  \item a long-term line of business, customer-specific software factories, in which what is delivered to a customer is a software factory together with its factory harness.
+\end{itemize}
+
+A reader can fairly ask three questions. If harnesses evaporate as moats, why build one? If a workaround for a model weakness becomes technical debt, why is the macro factory not technical debt? If software factories make codebases cheap to replicate, what does a customer buy when the customer buys a software factory? Section~\ref{sec:closing} answers all three.
+
+\subsection{The Tension About Evidence}
+
+The capability uplift paper states as fact that vendors penalize unprompted escalation in post-training, clamp activations when a session nears a threshold, inject hidden instructions, cut reasoning budgets, and silently reroute sessions to smaller models. It calls capability throttling ``a deliberate compliance artifact required to clear release gates.'' None of these statements carries a citation.
+
+The macro factory paper cites the capability uplift paper for the statement of the problem. It then says what vendors document, with sources: limits on frontier AI development work at one vendor, one of which was invisible to the user and was made visible after public objection, and training-time limits on two narrow research capabilities. It then says: ``No vendor documents a general limit on depth in ordinary software work.''
+
+The two papers therefore disagree on a matter of fact, on the same site, under the same name. The capability uplift paper is the weakest of the three for this reason, and the macro factory paper's title depends on it.
+
+The disagreement is narrower than it looks. The macro factory paper needs only one thing from the capability uplift paper: the observed behavior, a model that answers the question asked and does not raise the work. The author has met that behavior in daily work, and it stands as the author's experience whether or not any mechanism behind it is confirmed. The macro factory paper does not need the five mechanisms, and it says that a workaround which depended on knowing the cause would be no workaround at all.
+
+The tension about evidence can therefore be closed in one way, and this paper does not close it. The capability uplift paper has to be revised so that each of its claims is placed in one of three groups and marked as such: documented, where a primary source is cited; reported, where credible secondary reporting is cited; and hypothesis, where the claim rests on the author's experience and reasoning. The observed behavior would stay as the paper's center. The mechanisms that cannot be sourced would be stated as hypotheses.
+
+\section{Closing the Harness Tension}
+\label{sec:closing}
+
+This section states the reconciliation as the author's position. Each part rests on a statement in the author's papers or in the pipeline repository. The last subsection is different: it is a finding of this assessment about where the macro factory remains exposed.
+
+\subsection{Two Different Things Are Called a Harness}
+
+The moats paper defines an agentic harness as the runtime scaffolding that surrounds a foundational model and manages state, memory, planning loops and tool invocation \cite{moats}. That is the thing the moats paper says vendors absorb.
+
+The macro factory does not build that thing. Each agent in the macro factory is an agent CLI supplied by a vendor, and an agent CLI already has a loop of its own \cite{path}. The macro factory uses what the vendors have absorbed.
+
+A factory harness is something else. It creates, operates and regression-tests a software factory \cite{terms}. In mainstream terms it is a build-and-test gate \cite{path}: it decides, from acceptance criteria that no agent can read, whether a revision of the software factory is kept. That function is the checking of work done by stochastic models against fixed criteria. The moats paper does not place that function among the layers that evaporate. It places deterministic verification among the layers that harden.
+
+\subsection{The Factory Harness Is Not the Moat}
+
+The author does not write the factory harness. An LLM writes it, from a backlog of three user stories \cite{rationale}. A factory harness that a machine writes from a short backlog, within a time limit of one week, can be written again, by the author or by anyone else who has the backlog. It protects nothing by being hard to build.
+
+This is not a concession. It is the moats paper's finding applied to the author's own work. The moats paper says that any barrier made solely of code is being erased. The macro factory is built on the same premise at every level: machines write the code, the code is cheap, and the code can be regenerated when the statement of intent improves. A software factory is produced from a prompt pair. A factory harness is produced from a backlog. Neither is treated as an asset to defend.
+
+\subsection{The Durable Assets Match the Moats That Harden}
+
+What is durable in the macro factory is what the author supplies and what use accumulates. The following table matches each such asset to a moat that the moats paper says hardens.
+
+\begin{table}[htbp]
+\centering
+\caption{Moats that harden, and the matching assets in the author's work}
+\vspace{0.25cm}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+Moat that hardens & Matching asset \\
+\midrule
+Intent, taste and problem selection & The backlogs of user stories and the prompt pairs. A backlog that the author has worked through is one the author can open in front of a customer. \\
+\addlinespace
+System of record and proprietary feedback loops & The product catalog. It grows with every backlog the software factory builds, and each revision of the software factory is kept only if nothing built before has broken. \\
+\addlinespace
+Deterministic verification and trust & The acceptance criteria, held where no agent can read them, and the rule that no agent judges its own work. \\
+\addlinespace
+Distribution and physical-world integration & Stories on websites the author owns, which is the first line of the business, and video plus radar sensor fusion, which is the second. \\
+\addlinespace
+Compute and energy scale & None. The author's GPUs lower the cost of running the macro factory. They are not a moat. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+This answers the question of what a customer buys. A customer who buys a customer-specific software factory is not buying code that cannot be copied. The customer is buying backlogs that state the customer's intent precisely, a product catalog that records everything the customer's software factory has been proven to build, and acceptance criteria that keep that proof honest \cite{rationale}. Those assets grow with use, and a competitor cannot regenerate them from a model.
+
+One part of the moats paper's hardening layer is not matched. The moats paper pairs deterministic verification with liability: the willingness to bear legal accountability for outcomes. The macro factory supplies verification. Nothing in the three papers or in the pipeline repository addresses liability.
+
+\subsection{The Macro Factory Meets the Moats Paper's Own Test}
+
+The moats paper warns against scaffolding built around the limitations of current models, and it tells builders to design lightweight systems that improve as the models improve. The macro factory meets that test in three ways.
+
+\begin{itemize}
+  \item \textbf{It was not built to patch a model weakness.} The macro factory was designed because the author's attention is the limit \cite{rationale}. That limit does not go away when models improve. The macro factory paper says in its abstract that the macro factory was not designed as a workaround.
+  \item \textbf{It is lightweight.} Each level starts in its smallest form: a single LLM for the bootstrap layer, a loop with one agent for the factory harness, and a loop with no agents for the first software factory. The orchestration loops are plain Python and contain no model \cite{path}.
+  \item \textbf{It improves as the models improve.} The model behind each agent is configuration. As models improve, the same orchestration loops and the same statements of intent produce better results \cite{path}.
+\end{itemize}
+
+If a later model release restores the step up, so that models again raise the work on their own initiative, the macro factory does not become technical debt. Its agents become better at the work they are already given. The word workaround in the macro factory paper's title describes one consequence of the design. It does not describe the purpose of the design.
+
+\subsection{Where the Macro Factory Remains Exposed}
+
+This subsection is a finding of this assessment and not a statement of the author's position. The moats paper's prediction still applies to two parts of the macro factory.
+
+\begin{itemize}
+  \item \textbf{The orchestration loops.} The moats paper says vendors are building multi-agent coordination into their platforms. An orchestration loop that orders steps, starts agents and counts retries is coordination of that kind. If a vendor's runtime comes to do that work, the author's loops are replaced. That costs little, because machines wrote the loops from a backlog, and the backlog survives. One requirement has to survive the replacement: the acceptance criteria must stay where no agent can read them.
+  \item \textbf{Design before code.} The reason given for design before code is that agent CLIs do not reliably plan before they code \cite{rationale}. If vendors make a scored modular design a standard step of their agent CLIs, the author's tooling for that step is absorbed. The method survives, because the prompt pair names the method and not the tool.
+\end{itemize}
+
+In both cases the author's standing rule limits the exposure: published tools come first, and custom code is written only for the gaps \cite{rationale}. The practical consequence is a rule for where the author spends effort. Effort spent on backlogs, prompt pairs, acceptance criteria and the product catalog builds assets that harden. Effort spent polishing orchestration code builds a layer that the moats paper says evaporates.
+
+\section{What a Demonstration Requires}
+\label{sec:demo}
+
+The three papers state the vision. To demonstrate the vision, something has to run. The macro factory paper says so itself: nothing in the present plan has run, the launch package is written and reviewed but not ratified, and the paper's claim is an argument and not a measurement \cite{macrofactory}. Three things are required, in this order.
+
+\subsection{The Exit Test of the Trivial Software Factory}
+
+The first demonstration is the exit test. The bootstrap layer writes the factory harness from the factory harness backlog. Create then produces a trivial software factory from the trivial prompt pair, and Create, Operate and Regress complete end to end, in one unattended run, with Create as a real run and no hand fixes \cite{fhb}. The expected outcome is specific: of four trivial backlogs, two are built and kept in the product catalog, one is reported because its product cannot pass, and one is rejected because its revision breaks an earlier product. The time limit is one week from the first session \cite{launch}.
+
+Passing the exit test demonstrates one part of the vision: an LLM can write the factory harness from a statement of intent, and the plumbing of the multilevel factory works. It does not demonstrate that any software factory can build software, because the trivial software factory only fills in templates.
+
+\subsection{Pilot \#1 Made by a Software Factory}
+
+The second demonstration is the one that shows the vision. Pilot~\#1 is the first story turned into a video: the story of the internet, made with the minimal software factory and not by hand. The publication of that video is the launch of the business \cite{launch}.
+
+Pilot~\#1 needs a prompt pair for a software factory that builds software, and that prompt pair does not exist yet. Whether it names design before code is still open \cite{rationale}. Pilot~\#1 is also where the author's claim about productivity can first be measured. A measure has been proposed and not settled: the number of the author's decisions per user story delivered \cite{path}.
+
+\subsection{A Paper on Content Creation}
+
+Content creation is the target that drives everything else, and no paper on the site describes it. A reader of the three papers learns how the author means to build and learns almost nothing about what the author means to build first. The reasoning exists in the pipeline repository: a researched, sourced story on a website the author owns is the asset; the video is how the story reaches people; and content creation comes first because a story that has to become a video has a finish line, which a software factory with nothing to build does not \cite{rationale}. A fourth paper should state that reasoning publicly.
+
+\subsection{What a Demonstration Would Still Leave Open}
+
+A demonstration of the way of building is not a demonstration of the business. The pipeline repository records two points that Pilot~\#1 would not settle \cite{path}. The market for customer-specific software factories is untested: the author has not yet shown that a customer will pay for a software factory of the customer's own and not only for the software it builds. And narrated, illustrated video is a crowded format in which income takes time.
+
+\section{Conclusion}
+
+The three papers at papers.vtrandal.com state one vision and fit together. The moats paper says that value moves from engineering effort to clarity of intent, verification and context. The capability uplift paper says that a builder cannot rely on a commercial model to raise the work. The macro factory paper says how one person builds anyway: the author states intent at a high level, and machines do the rest. The macro factory does most of what the moats paper tells a builder to do, and it contains both of the capability uplift paper's workarounds in a standing form.
+
+The papers pull against each other in two places. The tension about harnesses is closed in this paper, as the author's position. A factory harness is not an agentic harness, and it is not the moat: an LLM writes it from a backlog. The macro factory treats code as cheap at every level, which is the moats paper's own finding. The durable assets are the backlogs, the prompt pairs and the product catalog with its acceptance criteria, and each matches a moat that the moats paper says hardens. The macro factory was built for the limit on the author's attention and not to patch a model weakness, so it does not become technical debt when models improve. Two parts of it, the orchestration loops and the tooling for design before code, remain exposed to absorption by vendors, and liability is not addressed anywhere.
+
+The tension about evidence is not closed. The capability uplift paper states vendor mechanisms as fact without sources, and it has to be revised so that each claim is marked as documented, reported or hypothesis.
+
+The papers do not yet demonstrate the vision. A demonstration requires the exit test of the trivial software factory, then Pilot~\#1 made by a software factory, and a paper on content creation. The practical finding of this assessment is where the author's effort belongs: on backlogs, prompt pairs, acceptance criteria and the product catalog, and on getting the macro factory to run.
+
+\section*{Glossary}
+\addcontentsline{toc}{section}{Glossary}
+
+\begin{description}[style=nextline]
+  \item[Acceptance criteria] What a backlog's product must do, held where no agent can read them.
+  \item[Agentic harness] As the moats paper defines it, the runtime scaffolding that surrounds a foundational model and manages state, memory, planning loops and tool invocation.
+  \item[Backlog] A collection of user stories. It is how intent is stated to a software factory, to the factory harness and to a customer.
+  \item[Capability uplift mitigation] As the macro factory paper uses the term, a model's failure to raise the level of the work above the level of the request. The capability uplift paper attributes it to vendor measures.
+  \item[Design before code] The method in which an LLM proposes a modular design without coding any module, the modular design is scored, and the scores go back to the LLM until the modular design passes or the author approves it.
+  \item[Factory harness] Creates, operates and regression-tests a software factory, through three user stories: Create, Operate and Regress.
+  \item[Macro factory] A multilevel factory together with the bootstrap layer that creates its factory harness.
+  \item[Moat] A structural advantage that keeps competitors from taking a business's customers or margins.
+  \item[Multilevel factory] A software factory together with its factory harness.
+  \item[Pilot \#1] The first story-to-video pilot: the story of the internet, made with the minimal software factory.
+  \item[Product catalog] The backlogs the software factory has built and been kept for. Regress holds the software factory to all of it.
+  \item[Prompt pair] The two prompts that Create accepts: a method prompt that names the method, and a build prompt that starts the build.
+  \item[Software factory] Takes a backlog and produces a product.
+\end{description}
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{moats} V.~Randal, ``The Erosion and Migration of Moats in the Era of Frontier AI: From Defending Static Infrastructure to Accomplishing High-Value Outcomes,'' December 28, 2026. \href{https://papers.vtrandal.com/The-Erosion-and-Migration-of-Moats-in-the-Era-of-Frontier-AI.html}{https://papers.vtrandal.com/\allowbreak{}The-\allowbreak{}Erosion-\allowbreak{}and-\allowbreak{}Migration-\allowbreak{}of-\allowbreak{}Moats-\allowbreak{}in-\allowbreak{}the-\allowbreak{}Era-\allowbreak{}of-\allowbreak{}Frontier-\allowbreak{}AI.html}
+
+\bibitem{uplift} V.~Randal, ``Capability Uplift Mitigation, Inference-Time Dampening, and the Enterprise Shift to Open-Weights Architectures,'' December 28, 2026. \href{https://papers.vtrandal.com/Capability-Uplift-Mitigation-Inference-Time-Dampening-and-the-Enterprise-Shift-to-Open-Weights-Architectures.html}{https://papers.vtrandal.com/\allowbreak{}Capability-\allowbreak{}Uplift-\allowbreak{}Mitigation-\allowbreak{}Inference-\allowbreak{}Time-\allowbreak{}Dampening-\allowbreak{}and-\allowbreak{}the-\allowbreak{}Enterprise-\allowbreak{}Shift-\allowbreak{}to-\allowbreak{}Open-\allowbreak{}Weights-\allowbreak{}Architectures.html}
+
+\bibitem{macrofactory} V.~Randal, ``The Macro Factory as a Structural Workaround for Capability Uplift Mitigation: Stating Intent at a High Level and Letting Machines Do the Rest,'' December 29, 2026. \href{https://papers.vtrandal.com/The-Macro-Factory-as-a-Structural-Workaround-for-Capability-Uplift-Mitigation.html}{https://papers.vtrandal.com/\allowbreak{}The-\allowbreak{}Macro-\allowbreak{}Factory-\allowbreak{}as-\allowbreak{}a-\allowbreak{}Structural-\allowbreak{}Workaround-\allowbreak{}for-\allowbreak{}Capability-\allowbreak{}Uplift-\allowbreak{}Mitigation.html}
+
+\bibitem{rationale} V.~Randal, ``Rationale,'' December 22, 2026, revised to December 25, 2026. Repository vtrandal/pipeline (private), branch main, docs/rationale/rationale.tex.
+
+\bibitem{terms} V.~Randal, ``The Macro Factory: Terms and Plan,'' December 20, 2026, revised to December 25, 2026. Repository vtrandal/pipeline (private), branch main, docs/launch/package/macro-factory-terms-and-plan.tex.
+
+\bibitem{path} V.~Randal, ``The Path to Launch,'' December 19, 2026, revised to December 25, 2026. Repository vtrandal/pipeline (private), branch main, docs/launch/path-to-launch.tex.
+
+\bibitem{launch} V.~Randal, ``Launch,'' December 19, 2026, revised to December 25, 2026. Repository vtrandal/pipeline (private), branch main, docs/launch/launch.tex.
+
+\bibitem{fhb} V.~Randal, ``Factory Harness Backlog,'' December 19, 2026, status proposed. Repository vtrandal/pipeline (private), branch main, docs/launch/package/factory-harness-backlog.md.
+
+\end{thebibliography}
+
+\end{document}
