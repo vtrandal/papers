@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Macro Factory as a Structural Workaround for Capability Uplift Mitigation: Stating Intent at a High Level and Letting Machines Do the Rest</title>
+<meta name="author" content="Vincent Randal">
+<meta name="description" content="In the author’s experience, commercial AI models stopped raising the level of the work above the level of the request during 2026.">
+<link rel="alternate" type="application/pdf" href="The-Macro-Factory-as-a-Structural-Workaround-for-Capability-Uplift-Mitigation.pdf">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #fdfcf9; --fg: #1c1b19; --soft: #3a3732; --muted: #6b665e;
+  --rule: #dcd7cd; --link: #1d4ed8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a; --fg: #e6e3dc; --soft: #cfcbc2; --muted: #9a958b;
+    --rule: #34353a; --link: #8ab4ff;
+  }
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 1.125rem/1.6 Charter, "Bitstream Charter", "Iowan Old Style",
+        "Palatino Linotype", Georgia, serif;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+header { text-align: center; margin-bottom: 2rem; }
+h1 { font-size: 2rem; line-height: 1.15; margin: 1.5rem 0 0.5rem; text-wrap: balance; }
+.subtitle { font-size: 1.3rem; line-height: 1.3; margin: 0 0 1.25rem; color: var(--soft); text-wrap: balance; }
+.byline, .formats { margin: 0.2rem 0; color: var(--muted); font-size: 1rem; }
+.abstract { border-block: 1px solid var(--rule); padding: 1rem 0 0; font-size: 1rem; }
+nav.toc { margin: 2rem 0 3rem; font-size: 1rem; }
+nav.toc h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; }
+nav.toc ol ol { padding-left: 1.5rem; }
+nav.toc li { margin: 0.3rem 0; }
+nav.toc a { text-decoration: none; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 0.75rem; }
+h3 { font-size: 1.15rem; line-height: 1.3; margin: 2rem 0 0.5rem; }
+h4 { font-size: 1rem; line-height: 1.35; margin: 1.5rem 0 0.4rem; }
+caption { text-align: left; font-weight: bold; padding-bottom: 0.5rem; }
+h2, h3, h4 { scroll-margin-top: 1rem; }
+.secnum { margin-right: 0.5em; }
+p { margin: 0 0 1rem; }
+blockquote {
+  margin: 1rem 0; padding: 0 0 0 1rem; border-left: 3px solid var(--rule);
+  color: var(--soft);
+}
+blockquote.italic { font-style: italic; }
+blockquote p:last-child { margin-bottom: 0; }
+.vref { font-style: normal; }
+.sc { font-variant-caps: small-caps; font-style: normal; letter-spacing: 0.02em; }
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; line-height: 1.4; }
+th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.9rem 0.4rem 0; }
+thead th { border-bottom: 1px solid var(--fg); }
+.center { text-align: center; }
+.nw { white-space: nowrap; }
+article > ul, article > ol { padding-left: 1.4rem; }
+article > ul li, article > ol li { margin: 0.4rem 0; }
+dt { font-weight: bold; margin-top: 0.9rem; }
+dd { margin: 0 0 0 1.25rem; }
+ol.refs { list-style: none; padding: 0; counter-reset: ref; }
+ol.refs li { counter-increment: ref; position: relative; padding-left: 2.4rem; margin-bottom: 0.6rem; scroll-margin-top: 1rem; }
+ol.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0; }
+.dmath { display: block; text-align: center; margin: 0.6rem 0; }
+@media print {
+  body { font-size: 11pt; background: #fff; color: #000; }
+  main { max-width: none; padding: 0; }
+  .formats { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header>
+<h1>The Macro Factory as a Structural Workaround for Capability Uplift Mitigation</h1>
+<p class="subtitle">Stating Intent at a High Level and Letting Machines Do the Rest</p>
+<p class="byline">Vincent Randal · <time datetime="2026-12-29">December 29, 2026</time></p>
+<p class="formats">Also available as a <a href="The-Macro-Factory-as-a-Structural-Workaround-for-Capability-Uplift-Mitigation.pdf">PDF</a></p>
+</header>
+<section class="abstract">
+<p><strong>Abstract.</strong> In the author’s experience, commercial AI models stopped raising the level of the work above the level of the request during 2026. A companion paper calls this capability uplift mitigation. This paper shows why the macro factory, the multilevel software factory defined in the author’s pipeline repository, works around it. The macro factory was not designed as a workaround. It was designed so that one person can launch a business: the author’s attention is the limit, so the author states intent at a high level, and machines do the rest. Intent is stated as backlogs of user stories and as a prompt pair. An LLM writes the factory harness from a backlog of three user stories: Create, Operate and Regress. Create produces a software factory from a prompt pair, so a better software factory comes from a better prompt pair. Design before code, the refinement of a modular design before any code is written, is what a better prompt pair asks a software factory to do. A software factory built that way codes modules from a refined modular design and does not code user stories directly. The factory harness, not a model, makes the software factory better: Operate revises the software factory, the product catalog grows, and Regress holds the software factory to every product it has built. No agent judges its own work, and no orchestration loop contains a model, so the model behind any agent can be changed, including to an open model run locally. The step up that a model once supplied in a conversation is therefore supplied by statements of intent and by the structure that acts on them. The link between the macro factory and capability uplift mitigation is the contribution of this paper; the pipeline repository does not make it. Nothing in the present plan has run yet. The launch package is written and reviewed but not ratified, and the first test is the exit test of the trivial software factory.</p>
+</section>
+
+<nav class="toc" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="#introduction"><span class="secnum">1</span> Introduction</a>
+</li>
+<li><a href="#the-problem-a-model-that-no-longer-raises-the-work"><span class="secnum">2</span> The Problem: A Model That No Longer Raises the Work</a>
+</li>
+<li><a href="#what-the-macro-factory-is-for"><span class="secnum">3</span> What the Macro Factory Is For</a>
+</li>
+<li><a href="#how-the-macro-factory-is-built"><span class="secnum">4</span> How the Macro Factory Is Built</a>
+</li>
+<li><a href="#why-the-macro-factory-works-around-capability-uplift-mitigation"><span class="secnum">5</span> Why the Macro Factory Works Around Capability Uplift Mitigation</a>
+<ol>
+<li><a href="#the-level-of-the-work-is-set-by-the-statement-of-intent"><span class="secnum">5.1</span> The Level of the Work Is Set by the Statement of Intent</a>
+</li>
+<li><a href="#the-method-is-named-once-in-the-prompt-pair"><span class="secnum">5.2</span> The Method Is Named Once, in the Prompt Pair</a>
+</li>
+<li><a href="#design-before-code-modules-are-coded-not-user-stories"><span class="secnum">5.3</span> Design Before Code: Modules Are Coded, Not User Stories</a>
+</li>
+<li><a href="#the-factory-harness-not-a-model-makes-the-software-factory-better"><span class="secnum">5.4</span> The Factory Harness, Not a Model, Makes the Software Factory Better</a>
+</li>
+<li><a href="#no-agent-judges-its-own-work"><span class="secnum">5.5</span> No Agent Judges Its Own Work</a>
+</li>
+<li><a href="#no-level-depends-on-any-one-model"><span class="secnum">5.6</span> No Level Depends on Any One Model</a>
+</li>
+<li><a href="#the-reasoning-is-kept-in-artifacts-and-reviewed-by-several-models"><span class="secnum">5.7</span> The Reasoning Is Kept in Artifacts and Reviewed by Several Models</a>
+</li>
+</ol></li>
+<li><a href="#what-has-been-shown-and-what-is-established-practice"><span class="secnum">6</span> What Has Been Shown and What Is Established Practice</a>
+</li>
+<li><a href="#what-is-not-yet-proven"><span class="secnum">7</span> What Is Not Yet Proven</a>
+</li>
+<li><a href="#conclusion"><span class="secnum">8</span> Conclusion</a>
+</li>
+<li><a href="#glossary">Glossary</a>
+</li>
+<li><a href="#references">References</a>
+</li></ol>
+</nav>
+
+<h2 id="introduction"><span class="secnum">1</span> Introduction</h2>
+
+<p>The value of an AI model in engineering work was never only that the model answers questions. The value was that the model raised the work: it saw the problem behind the question and said so. In the author’s experience, commercial models stopped doing that during 2026. A companion paper, published on December 28, 2026, calls this capability uplift mitigation and calls the resulting behavior register mirroring: a model matches the level of the request and goes no further [<a href="#ref-uplift">1</a>]. The companion paper offers two workarounds, which are prompting techniques and self-hosted open-weights models.</p>
+
+<p>This paper describes a third workaround, the macro factory. The macro factory is the multilevel software factory defined in the author’s pipeline repository [<a href="#ref-rationale">2</a>, <a href="#ref-terms">3</a>]. It was not designed as a workaround for capability uplift mitigation, and the pipeline repository never mentions capability uplift mitigation. The macro factory was designed so that one person can launch a business, and its design follows from one sentence of rationale. This paper argues that a structure built on that rationale does not depend on a model to raise the work, and that this is why it works around capability uplift mitigation. That argument is the contribution of this paper.</p>
+
+<p><span class="nw">Section <a href="#the-problem-a-model-that-no-longer-raises-the-work">2</a></span> states the problem. <span class="nw">Section <a href="#what-the-macro-factory-is-for">3</a></span> states what the macro factory is for, and <span class="nw">Section <a href="#how-the-macro-factory-is-built">4</a></span> states how it is built. <span class="nw">Section <a href="#why-the-macro-factory-works-around-capability-uplift-mitigation">5</a></span> gives the argument. <span class="nw">Section <a href="#what-has-been-shown-and-what-is-established-practice">6</a></span> says what has been shown, and <span class="nw">Section <a href="#what-is-not-yet-proven">7</a></span> says what has not.</p>
+
+<h2 id="the-problem-a-model-that-no-longer-raises-the-work"><span class="secnum">2</span> The Problem: A Model That No Longer Raises the Work</h2>
+
+<p>Capability uplift mitigation, as the author meets it, is not a refusal. It is a missing step up. The model can do the deeper work when it is asked for that work. The model does not offer it.</p>
+
+<p>One example shows the pattern. In a design discussion on December 24, 2026, the author described a plan in which coding agents would build several user stories at the same time. The model assessed whether one GPU could serve those agents. It did not point out the flaw in the plan: models write code for modules, and coding user stories directly leaves overlapping modules that still have to be integrated into one product. The author found the flaw by rereading the conversation, and concluded that a backlog of user stories must first be converted into a modular design, and that the modular design must be refined before any code is written, so that independent modules can be coded at the same time [<a href="#ref-chat1224">10</a>].</p>
+
+<p>Vendors document part of this. Anthropic has documented limits on frontier AI development work, including limits on Claude Fable 5 that were invisible to the user and were made visible after public objection in June 2026 [<a href="#ref-willison">11</a>, <a href="#ref-fortune">12</a>], and training-time limits on accelerator kernel optimization and language model architecture work in Claude Fable 5.2 [<a href="#ref-fable52">13</a>]. No vendor documents a general limit on depth in ordinary software work. Whatever its cause, the missing step up is what a builder has to work around, and a workaround that depends on knowing the cause would be no workaround at all. A workaround has to remove the dependence on a model’s initiative.</p>
+
+<h2 id="what-the-macro-factory-is-for"><span class="secnum">3</span> What the Macro Factory Is For</h2>
+
+<p>The goal is to launch a business. Content creation, in which stories on the author’s websites become illustrated, narrated videos, is the concrete target that drives the macro factory. Customer-specific software factories are the long-term goal [<a href="#ref-rationale">2</a>].</p>
+
+<p>One person is attempting this, so one person has to be many times more productive. AI multiplies how fast code and drafts are produced. It does not multiply the author’s attention, because deciding, reviewing and accepting still go through one person. The author’s answer to that limit is the macro factory: “The macro factory is effectively a software engineer” [<a href="#ref-rationale">2</a>]. If the author’s attention is the limit, then that attention must be spent on saying what is wanted and why, and machines must do the engineering.</p>
+
+<p>That answer is the rationale of the macro factory, and everything in its design follows from it [<a href="#ref-rationale">2</a>, <a href="#ref-path">4</a>]:</p>
+
+<blockquote>
+<p>I state intent at a high level, and machines do the rest.</p>
+</blockquote>
+
+<h2 id="how-the-macro-factory-is-built"><span class="secnum">4</span> How the Macro Factory Is Built</h2>
+
+<p>The macro factory has three levels. Each level takes in a statement of intent and produces what the level below it needs [<a href="#ref-terms">3</a>]. The following table lists them.</p>
+
+<div class="table-wrap"><table>
+<caption>The three levels of the macro factory</caption>
+<thead>
+<tr><th>Level</th><th>Statement of intent it takes in</th><th>What it produces</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Bootstrap layer</strong></td><td>The factory harness backlog: three user stories</td><td>A factory harness</td></tr>
+<tr><td><strong>Factory harness</strong></td><td>A prompt pair, then backlogs</td><td>A software factory, which it operates and regression-tests</td></tr>
+<tr><td><strong>Software factory</strong></td><td>A backlog of user stories</td><td>A product</td></tr>
+<tr><td></td></tr>
+</tbody>
+</table></div>
+
+<p>A software factory together with its factory harness is a multilevel factory. A multilevel factory together with the bootstrap layer is a macro factory [<a href="#ref-terms">3</a>]. The design follows from the rationale in these steps [<a href="#ref-rationale">2</a>]:</p>
+
+<ul>
+<li><strong>An LLM writes the factory harness.</strong> The author does not write the factory harness by hand. The author writes a backlog of three user stories, and the bootstrap layer writes the factory harness from that backlog. The bootstrap layer starts as <code>bootstrap0</code>, a single LLM working with the author.</li>
+<li><strong>The factory harness has three user stories.</strong> Create produces a software factory from a prompt pair. Operate runs the software factory on a backlog and revises the software factory, within a retry limit, until that backlog builds. Regress rebuilds every product in the product catalog and decides whether the revised software factory is kept or rejected [<a href="#ref-fhb">7</a>].</li>
+<li><strong>Create accepts a prompt pair.</strong> A prompt pair is a method prompt and a build prompt. The prompt pair is where the reasoning about what kind of software factory to build is written down. To get a more capable software factory, the author changes the prompt pair, and the factory harness stays the same.</li>
+<li><strong>The first software factory is trivial.</strong> The first prompt pair is trivial, so the first software factory fills in templates and has no agent inside it. The trivial software factory exists to prove the plumbing of the multilevel factory before anything else can fail. A better prompt pair then gives the minimal software factory, which is the first software factory that builds software.</li>
+<li><strong>Every level is the same kind of thing.</strong> Each level is one Python orchestration loop with agents that do that loop’s work. The orchestration loop orders the steps, starts the agents, runs the tests, counts the retries and keeps the records, and it contains no model. Each agent is an agent CLI in its own user account in a virtual machine, reached over SSH [<a href="#ref-loops">6</a>]. Each level starts in its smallest form and grows into a loop with more agents as the evidence calls for it.</li>
+<li><strong>Machines write the code.</strong> What the author supplies by hand is intent and no code: the factory harness backlog, a trivial prompt pair, and four trivial backlogs with their acceptance criteria. Together these are the launch package [<a href="#ref-launch">5</a>].</li>
+</ul>
+
+<p>The factory harness is what improves the software factory. The product catalog grows backlog by backlog, and Regress holds the software factory to all of it. Where this leads is self-hosting: when the product catalog covers enough capabilities, the software factory can emit a similarly capable software factory from requirements [<a href="#ref-rationale">2</a>, <a href="#ref-terms">3</a>].</p>
+
+<h2 id="why-the-macro-factory-works-around-capability-uplift-mitigation"><span class="secnum">5</span> Why the Macro Factory Works Around Capability Uplift Mitigation</h2>
+
+<p>In a conversation, the level of the work comes from two places: the request of the moment, and whatever the model chooses to add. Capability uplift mitigation removes the second. The macro factory never relied on the second. Each subsection below names one part of the design and says what that part supplies in place of a model’s initiative.</p>
+
+<h3 id="the-level-of-the-work-is-set-by-the-statement-of-intent"><span class="secnum">5.1</span> The Level of the Work Is Set by the Statement of Intent</h3>
+
+<p>Every level of the macro factory works from a statement of intent that the author wrote deliberately, at the level the author intends. A backlog of user stories is how intent is stated to a software factory, to the factory harness and to a customer. A user story carries its reason with it: who wants something, what they want, and why. A rule does not carry its reason, and when work is handed to an LLM as rules, the reason is the first thing lost [<a href="#ref-rationale">2</a>].</p>
+
+<p>An agent in the macro factory therefore never receives a casual request whose level it could mirror. It receives a backlog with acceptance criteria, or a prompt pair. If a model matches the level of its input, it matches the level of a statement of intent.</p>
+
+<h3 id="the-method-is-named-once-in-the-prompt-pair"><span class="secnum">5.2</span> The Method Is Named Once, in the Prompt Pair</h3>
+
+<p>The prompt pair divides what the author tells a builder into two prompts with two jobs. The method prompt establishes context: it names the method in published vocabulary and asks the builder to summarize the method, and it starts no construction. The summary is frozen as the build checklist. The build prompt then starts the build and adds only what the builder cannot know or must not decide. The builder decides everything else, records each decision, and writes an as-built document [<a href="#ref-path">4</a>, <a href="#ref-tpp">8</a>].</p>
+
+<p>The companion paper recommends that a user put expert context at the front of every prompt [<a href="#ref-uplift">1</a>]. The method prompt does that once, as a standing artifact, for every software factory that Create produces. The form was worked out in October 2026, when a prompt pair of this form produced a software factory that the author accepted, and the author’s finding from that work is that an LLM does its best work when the author establishes context and a goal and adds few constraints [<a href="#ref-path">4</a>]. A builder that is given a named, published method works at the level of that method. It does not have to volunteer the method.</p>
+
+<h3 id="design-before-code-modules-are-coded-not-user-stories"><span class="secnum">5.3</span> Design Before Code: Modules Are Coded, Not User Stories</h3>
+
+<p>The step up that the model did not supply on December 24 has a name in the pipeline repository: design before code. An LLM proposes a modular design without coding any of the modules. The modular design is scored by computation on its dependency graph. The scores go back to the LLM, and the cycle repeats until the modular design passes or the author approves it [<a href="#ref-rationale">2</a>, <a href="#ref-archplanner">9</a>]. Only then are modules coded. A software factory that works this way does not code user stories directly. A backlog of user stories states the intent, the software factory refines a modular design from that backlog, and the software factory then codes the modules.</p>
+
+<p>The pipeline repository gives three reasons for design before code [<a href="#ref-rationale">2</a>]:</p>
+
+<ul>
+<li>Agent CLIs sometimes plan before they code, but not reliably, and the plan is not left anywhere it can be judged. Design before code makes planning a required step whose output, a modular design, can be scored.</li>
+<li>A modular design can be scored and changed while change is cheap. Code can be scored only after it is written, when changing it costs more.</li>
+<li>Modules that are independent can be coded at the same time.</li>
+</ul>
+
+<p>Design before code is a stage of the author’s pipeline, with a repository of its own, but it does not run beside the macro factory as a separate line of work. It is inside the software factory: it is how a software factory goes about building, and the prompt pair is where that method is named. Design before code is what a better prompt pair asks a software factory to do [<a href="#ref-rationale">2</a>]. Once the method is named in a prompt pair, every product built by that software factory gets a refined modular design before any code is written, whether or not any model would have suggested one.</p>
+
+<h3 id="the-factory-harness-not-a-model-makes-the-software-factory-better"><span class="secnum">5.4</span> The Factory Harness, Not a Model, Makes the Software Factory Better</h3>
+
+<p>In a conversation, a step up lasts as long as the conversation. In the macro factory, a step up is kept. When the software factory meets a backlog it cannot build, Operate has the factory harness’s agent revise the software factory until that backlog builds. Regress then rebuilds every product in the product catalog with the revised software factory, and keeps the revision only if nothing that was built before has broken [<a href="#ref-fhb">7</a>]. A backlog that has been built joins the product catalog and protects every later build.</p>
+
+<p>An agent makes each revision, but no agent decides that a revision is needed, and no agent decides whether a revision is kept. The orchestration loop and the acceptance criteria decide both. Capability therefore accumulates in the software factory and its product catalog, and the user story behind Regress says what that accumulation guarantees: the software factory never gets worse [<a href="#ref-fhb">7</a>].</p>
+
+<h3 id="no-agent-judges-its-own-work"><span class="secnum">5.5</span> No Agent Judges Its Own Work</h3>
+
+<p>A machine’s own report that it succeeded is not evidence that it did. An earlier software factory of the author’s reported compliance without ever calling its agents [<a href="#ref-rationale">2</a>]. In the macro factory the judging comes from outside. The acceptance criteria for every product are held where no agent can read them, and the judge returns only pass or fail and what the product itself printed [<a href="#ref-fhb">7</a>].</p>
+
+<p>A shallow result therefore fails, whatever caused it. A vendor limit, a weaker model, a poor prompt and an ordinary mistake all produce the same outcome: the product does not meet its acceptance criteria, and the candidate is not kept.</p>
+
+<h3 id="no-level-depends-on-any-one-model"><span class="secnum">5.6</span> No Level Depends on Any One Model</h3>
+
+<p>The orchestration loops contain no model. The agents are command-line programs in their own user accounts, and which model sits behind each agent is configuration [<a href="#ref-loops">6</a>, <a href="#ref-path">4</a>]. When a model does a task badly, for any reason, the acceptance criteria show it, and the model behind that agent can be changed without changing the orchestration loop or the statements of intent.</p>
+
+<p>The companion paper’s second workaround, open-weights models run on hardware the user owns, is therefore available one agent at a time. It is already part of the author’s plan: the author’s GPUs run open models locally, for prototyping infrastructure as code and for bringing down what the macro factory costs to run [<a href="#ref-rationale">2</a>].</p>
+
+<h3 id="the-reasoning-is-kept-in-artifacts-and-reviewed-by-several-models"><span class="secnum">5.7</span> The Reasoning Is Kept in Artifacts and Reviewed by Several Models</h3>
+
+<p>Conversations with an LLM tend to decay into rulings, one rule after another, with the reason left behind. The author answers that with artifacts: what is worked out in a conversation is written into a document, the document is kept in a repository, and the document is reviewed. ChatGPT, Grok and Antigravity each review a document from one prompt, and none is treated as special. When two of them, working separately, find the same gap, the finding is worth acting on [<a href="#ref-rationale">2</a>].</p>
+
+<p>A step up that depends on one model’s initiative in one conversation is fragile. A review by several models from different vendors, each asked directly to find where an argument breaks, does not depend on any one model’s initiative.</p>
+
+<h2 id="what-has-been-shown-and-what-is-established-practice"><span class="secnum">6</span> What Has Been Shown and What Is Established Practice</h2>
+
+<p>The structure has worked once, in an earlier form. On October 20 and 21, 2026, an earlier factory harness, built from a frozen specification, produced a software factory, and that software factory built a product [<a href="#ref-path">4</a>]. In September 2026 an earlier software factory of the author’s rebuilt itself from its own as-built requirements and passed regression, which is self-hosting in the sense used here [<a href="#ref-rationale">2</a>]. The author later judged the October software factory too unwieldy to carry forward, and the present plan starts again from a trivial software factory [<a href="#ref-path">4</a>].</p>
+
+<p>Each part of the structure is established practice [<a href="#ref-path">4</a>, <a href="#ref-terms">3</a>]. Create, Operate and Regress are a build-and-test gate. Keeping or rejecting a revision against the whole product catalog is what a merge queue does on a protected branch. Bringing up a system from a simple first stage is how compilers are bootstrapped. Judging generated code with tests that the generator never sees is the arrangement of the SWE-bench evaluation harness [<a href="#ref-swebench">14</a>].</p>
+
+<h2 id="what-is-not-yet-proven"><span class="secnum">7</span> What Is Not Yet Proven</h2>
+
+<p>The following points are stated plainly so that the argument of this paper is not mistaken for a result.</p>
+
+<ul>
+<li><strong>Nothing in the present plan has run.</strong> As of the repository’s documents of December 25, 2026, the launch package is written and reviewed: the factory harness backlog with its 25 acceptance criteria, the trivial prompt pair, and four trivial backlogs with their acceptance criteria. The launch package is not ratified, and no machine has acted on it [<a href="#ref-launch">5</a>].</li>
+<li><strong>A successful launch proves the plumbing and nothing more.</strong> The exit test is that Create, Operate and Regress complete end to end on the trivial software factory, in one unattended run, with Create as a real run and no hand fixes [<a href="#ref-fhb">7</a>]. The trivial software factory fills in templates. Passing the exit test does not show that any software factory can build software.</li>
+<li><strong>No prompt pair exists yet for a software factory that builds software.</strong> The prompt pair for the minimal software factory is written after the trivial prompt pair has run. Whether that prompt pair names design before code is still open [<a href="#ref-rationale">2</a>, <a href="#ref-tpp">8</a>].</li>
+<li><strong>That the factory harness stays the same when the prompt pair changes is intended, not shown.</strong> It is tested when a second prompt pair exists [<a href="#ref-launch">5</a>].</li>
+<li><strong>Self-hosting is not shown for the present plan,</strong> and nothing early depends on it [<a href="#ref-path">4</a>].</li>
+<li><strong>The macro factory cannot supply a capability that a model lacks.</strong> If a model cannot do a task, the acceptance criteria show the failure, and the remedy is a different model behind that agent.</li>
+<li><strong>The claim of this paper is an argument, not a measurement.</strong> One measure has been proposed and not settled: the number of the author’s decisions per user story delivered. If that number falls as the multilevel factory matures, the multilevel factory is multiplying the author’s attention [<a href="#ref-path">4</a>].</li>
+</ul>
+
+<h2 id="conclusion"><span class="secnum">8</span> Conclusion</h2>
+
+<p>Capability uplift mitigation, as the author meets it, is a model that answers the question asked and stops there. The macro factory works around capability uplift mitigation because of what the macro factory is for. One person’s attention is the limit, so the author states intent at a high level, and machines do the rest. A structure built on that rationale never depended on a model to raise the work.</p>
+
+<p>The level of the work is set by statements of intent: backlogs of user stories and a prompt pair. The method is named once, in the prompt pair, and design before code is what a better prompt pair asks a software factory to do, so a software factory refines a modular design before writing any code and then codes modules, not user stories. The factory harness, not a model, makes the software factory better, through Operate, a growing product catalog and Regress. No agent judges its own work. No orchestration loop contains a model, so the model behind any agent can be changed, including to an open model run locally. The reasoning is kept in artifacts and reviewed by several models.</p>
+
+<p>The link between the macro factory and capability uplift mitigation is argued in this paper and is not yet demonstrated, because nothing in the present plan has run. The launch package is written. The next step is for the author to ratify it and hand it to <code>bootstrap0</code>, and the first test is the exit test of the trivial software factory.</p>
+
+<h2 id="glossary">Glossary</h2>
+
+<dl>
+<dt>Acceptance criteria</dt>
+<dd>What a backlog’s product must do, held where no agent can read them.</dd>
+<dt>Agent</dt>
+<dd>An agent CLI, running in its own user account, that does the writing and revising that an orchestration loop cannot do mechanically.</dd>
+<dt>Backlog</dt>
+<dd>A collection of user stories. It is how intent is stated to a software factory, to the factory harness and to a customer.</dd>
+<dt>Bootstrap layer</dt>
+<dd>What writes the factory harness and makes later changes to it. It starts as <code>bootstrap0</code>, a single LLM working with the author.</dd>
+<dt>Capability uplift mitigation</dt>
+<dd>As used in this paper, a model’s failure to raise the level of the work above the level of the request. The companion paper attributes it to vendor measures.</dd>
+<dt>Design before code</dt>
+<dd>The method in which an LLM proposes a modular design without coding any module, the modular design is scored, and the scores go back to the LLM until the modular design passes or the author approves it.</dd>
+<dt>Factory harness</dt>
+<dd>Creates, operates and regression-tests a software factory, through three user stories: Create, Operate and Regress.</dd>
+<dt>Macro factory</dt>
+<dd>A multilevel factory together with the bootstrap layer that creates its factory harness.</dd>
+<dt>Multilevel factory</dt>
+<dd>A software factory together with its factory harness.</dd>
+<dt>Orchestration loop</dt>
+<dd>A Python program that carries out the mechanical work of one level and contains no model.</dd>
+<dt>Product catalog</dt>
+<dd>The backlogs the software factory has built and been kept for. Regress holds the software factory to all of it.</dd>
+<dt>Prompt pair</dt>
+<dd>The two prompts that Create accepts: a method prompt that names the method, and a build prompt that starts the build.</dd>
+<dt>Self-hosting</dt>
+<dd>A capability, not a level. The multilevel factory evolves into it when its product catalog covers enough capabilities that the software factory can emit a similarly capable software factory from requirements.</dd>
+<dt>Software factory</dt>
+<dd>Takes a backlog and produces a product.</dd>
+</dl>
+
+<h2 id="references">References</h2>
+
+<ol class="refs">
+<li id="ref-uplift"><span class="nw">V. Randal,</span> “Capability Uplift Mitigation, Inference-Time Dampening, and the Enterprise Shift to Open-Weights Architectures,” December 28, 2026. <a href="https://papers.vtrandal.com/Capability-Uplift-Mitigation-Inference-Time-Dampening-and-the-Enterprise-Shift-to-Open-Weights-Architectures.html">https://papers.vtrandal.com/Capability-Uplift-Mitigation-Inference-Time-Dampening-and-the-Enterprise-Shift-to-Open-Weights-Architectures.html</a></li>
+<li id="ref-rationale"><span class="nw">V. Randal,</span> “Rationale,” December 22, 2026, revised to December 25, 2026. Repository vtrandal/pipeline (private), branch main, docs/rationale/rationale.tex.</li>
+<li id="ref-terms"><span class="nw">V. Randal,</span> “The Macro Factory: Terms and Plan,” December 20, 2026, revised to December 25, 2026. Repository vtrandal/pipeline (private), branch main, docs/launch/package/macro-factory-terms-and-plan.tex.</li>
+<li id="ref-path"><span class="nw">V. Randal,</span> “The Path to Launch,” December 19, 2026, revised to December 25, 2026. Repository vtrandal/pipeline (private), branch main, docs/launch/path-to-launch.tex.</li>
+<li id="ref-launch"><span class="nw">V. Randal,</span> “Launch,” December 19, 2026, revised to December 25, 2026. Repository vtrandal/pipeline (private), branch main, docs/launch/launch.tex.</li>
+<li id="ref-loops"><span class="nw">V. Randal,</span> “Orchestration Loops at Every Level,” December 18, 2026, revised to December 25, 2026. Repository vtrandal/pipeline (private), branch main, docs/launch/orchestration-loops-at-every-level.tex.</li>
+<li id="ref-fhb"><span class="nw">V. Randal,</span> “Factory Harness Backlog,” December 19, 2026, status proposed. Repository vtrandal/pipeline (private), branch main, docs/launch/package/factory-harness-backlog.md.</li>
+<li id="ref-tpp"><span class="nw">V. Randal,</span> “Trivial Prompt Pair,” December 19, 2026, status proposed. Repository vtrandal/pipeline (private), branch main, docs/launch/package/trivial-prompt-pair/README.md.</li>
+<li id="ref-archplanner"><span class="nw">V. Randal,</span> “Canonical Specification: Backlog-to-Module Pre-Code Architectural Optimizer,” December 7, 2026, written with Gemini. Repository vtrandal/design-before-code (private), ahe-factories-modularization/arch-planner-canonical-specification-v1-0.tex.</li>
+<li id="ref-chat1224"><span class="nw">V. Randal</span> and Claude, “+++AHE, factories, modularization,” claude.ai conversation, December 24–25, 2026. <a href="https://claude.ai/chat/564e4728-5f10-4780-8fb9-fd84ce0e08a1">https://claude.ai/chat/564e4728-5f10-4780-8fb9-fd84ce0e08a1</a></li>
+<li id="ref-willison"><span class="nw">S. Willison,</span> “If Claude Fable stops helping you, you’ll never know,” June 10, 2026, summarizing Section 1.5 of the system card for Claude Fable 5 and Claude Mythos 5 (June 9, 2026). <a href="https://simonwillison.net/2026/Jun/10/if-claude-fable-stops-helping-you/">https://simonwillison.net/2026/Jun/10/if-claude-fable-stops-helping-you/</a></li>
+<li id="ref-fortune"><span class="nw">S. Goldman,</span> “Anthropic accused of ‘secret sabotage’ as Claude Fable 5 silently limits capabilities for AI researchers and developers,” <em>Fortune</em>, June 10, 2026. <a href="https://fortune.com/2026/06/10/anthropic-accu-claude-fable-5-limits-capabilities-ai-researchers-developers/">https://fortune.com/2026/06/10/anthropic-accu-claude-fable-5-limits-capabilities-ai-researchers-developers/</a></li>
+<li id="ref-fable52">Anthropic, “Claude Fable 5.2 and Mythos 5.2,” November 2026, section on AI research and development. <a href="https://www.anthropic.com/news/claude-fable-and-mythos-5-2">https://www.anthropic.com/news/claude-fable-and-mythos-5-2</a></li>
+<li id="ref-swebench"><span class="nw">C. E. Jimenez,</span> <span class="nw">J. Yang,</span> <span class="nw">A. Wettig,</span> <span class="nw">S. Yao,</span> <span class="nw">K. Pei,</span> <span class="nw">O. Press,</span> and <span class="nw">K. Narasimhan,</span> “SWE-bench: Can Language Models Resolve Real-World GitHub Issues?,” arXiv:2310.06770, 2023. <a href="https://arxiv.org/abs/2310.06770">https://arxiv.org/abs/2310.06770</a></li>
+</ol>
+
+</article>
+</main>
+</body>
+</html>
