@@ -18,6 +18,14 @@ As frontier AI models absorb execution, middleware and user interfaces, moats bu
 
 This paper describes how commercial AI vendors moved beyond refusing prohibited topics to capping how much technical depth a model volunteers above the level the user shows, the mechanisms used to enforce those caps, why small and medium-sized businesses are moving to self-hosted open-weights and abliterated models, and prompting strategies that work against passive register mirroring in benign technical work.
 
+## The Macro Factory as a Structural Workaround for Capability Uplift Mitigation: Stating Intent at a High Level and Letting Machines Do the Rest
+
+- [Read online](The-Macro-Factory-as-a-Structural-Workaround-for-Capability-Uplift-Mitigation.html) (best for phones and for listening)
+- [Read the PDF](The-Macro-Factory-as-a-Structural-Workaround-for-Capability-Uplift-Mitigation.pdf)
+- [LaTeX source](The-Macro-Factory-as-a-Structural-Workaround-for-Capability-Uplift-Mitigation.tex)
+
+Commercial AI models answer the question asked and no longer raise the work above the level of the request. This paper shows why the macro factory, a multilevel software factory, works around that: intent is stated at a high level as backlogs of user stories and a prompt pair, a software factory refines a modular design before writing any code, the factory harness makes the software factory better through Create, Operate and Regress, and no agent judges its own work.
+
 ## Rebuilding the online editions
 
 Each HTML page is generated from its paper's LaTeX source. After editing a paper, run the converter on it, for example:
