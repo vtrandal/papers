@@ -2,6 +2,14 @@
 
 Published papers by Vincent Randal. All papers on religion have been moved to the wordofgod repository and are published at https://wordofgod.vtrandal.com.
 
+## AI-Assisted Smith Chart Analysis for Antenna Impedance Matching
+
+- [Read online](AI-Assisted-Smith-Chart-Analysis-for-Antenna-Impedance-Matching.html) (best for phones and for listening)
+- [Read the PDF](AI-Assisted-Smith-Chart-Analysis-for-Antenna-Impedance-Matching.pdf)
+- [LaTeX source](AI-Assisted-Smith-Chart-Analysis-for-Antenna-Impedance-Matching.tex)
+
+The Smith chart remains the standard graphical tool for visualizing complex impedances and designing matching networks for antennas. Large language models and code-generation assistants can compute reflection coefficients, synthesize L-networks, generate Smith-chart plots, and iterate on component values far faster than manual calculation or pure graphical construction. This paper describes the underlying mathematics, the practical steps an AI-assisted workflow follows, the limitations that still require measurement and verification, and the division of labor between the model and the engineer.
+
 ## The Erosion and Migration of Moats in the Era of Frontier AI: From Defending Static Infrastructure to Accomplishing High-Value Outcomes
 
 - [Read online](The-Erosion-and-Migration-of-Moats-in-the-Era-of-Frontier-AI.html) (best for phones and for listening)
