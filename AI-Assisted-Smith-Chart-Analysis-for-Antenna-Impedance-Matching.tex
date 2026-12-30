@@ -10,6 +10,7 @@
 \usepackage{tabularx}
 \usepackage{enumitem}
 \usepackage{amsmath}
+\usepackage{graphicx}
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdfauthor={Vincent Randal}]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.7em}
@@ -69,7 +70,7 @@ The voltage reflection coefficient looking into a load impedance $Z_L$ from a li
 $$
 \Gamma = \frac{Z_L - Z_0}{Z_L + Z_0}.
 $$
-When $Z_0 = 50\,\Omega$ and the antenna impedance is written $Z_L = R + jX$, the real and imaginary parts of $\Gamma$ locate a single point on the Smith chart. The radial distance from the chart center is the magnitude $|\Gamma|$; the angle is the phase of $\Gamma$. Voltage standing-wave ratio follows at once:
+When $Z_0 = 50 \Omega$ and the antenna impedance is written $Z_L = R + jX$, the real and imaginary parts of $\Gamma$ locate a single point on the Smith chart. The radial distance from the chart center is the magnitude $|\Gamma|$; the angle is the phase of $\Gamma$. Voltage standing-wave ratio follows at once:
 $$
 \text{VSWR} = \frac{1 + |\Gamma|}{1 - |\Gamma|}.
 $$
@@ -115,6 +116,49 @@ Because each iteration is inexpensive, the engineer can examine several candidat
 An AI assistant has no access to the physical antenna. It cannot know the radiation efficiency, the presence of nearby conductors, or the exact parasitic inductance of a particular capacitor package. It will happily compute a match for an impedance that was measured with a poor calibration or that includes a length of unmatched line the engineer forgot to de-embed. Consequently every numerical result must be treated as a candidate that still requires verification on the instrument that produced the original data.
 
 The Smith chart itself remains exact; the error enters only in the data that are plotted on it. When the measured point and the predicted point after the network disagree, the remedy is additional measurement or a more complete circuit model, not a more elaborate prompt. In short, AI accelerates the calculation and the visualization; it does not relax the requirement that the finished network be measured.
+
+
+\section{Worked Example: Matching a 2.4 GHz Chip Antenna}
+\label{sec:example}
+
+A common practical case is a 2.4 GHz chip antenna (or short inverted-F antenna) used in Wi-Fi, Bluetooth, or IoT modules. These antennas rarely present a pure 50 $\Omega$ resistive impedance. A representative measured feed-point impedance at 2.4 GHz is
+$$
+Z_L = 25 - j 40~\Omega.
+$$
+The corresponding reflection coefficient magnitude is $|\Gamma| \approx 0.55$ (VSWR $\approx 3.5$), and the normalized impedance is $z = 0.5 - j0.8$.
+
+the figure shows a typical physical arrangement: the chip antenna on a small PCB together with the nearby matching components and the 50 $\Omega$ feed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/chip-antenna-example.jpg}
+\caption{Typical 2.4 GHz chip antenna on a PCB with its matching network and 50 $\Omega$ feed.}
+\label{fig:chip}
+\end{figure}
+
+An L-section consisting of a series inductor followed by a shunt capacitor transforms this load to 50 $\Omega$. The required values at 2.4 GHz are approximately
+$$
+L = 4.3~\text{nH}, \qquad C = 1.3~\text{pF}.
+$$
+the figure shows the circuit.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/matching-network-schematic.jpg}
+\caption{L-section matching network: series 4.3 nH inductor and shunt 1.3 pF capacitor.}
+\label{fig:schematic}
+\end{figure}
+
+On the Smith chart the load begins at the point $0.5 - j0.8$. The series inductor moves the impedance along a constant-resistance circle; the subsequent shunt capacitor moves it along a constant-conductance circle to the chart center. the figure illustrates the trajectory.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\textwidth]{figures/smith-chart-trajectory.jpg}
+\caption{Smith-chart trajectory from the load $Z_L = 25 - j40~\Omega$ through the L-section to the 50 $\Omega$ match.}
+\label{fig:smith}
+\end{figure}
+
+The same arithmetic can be performed by an AI assistant or a short Python script in seconds; the engineer still verifies the finished network on a vector network analyzer because component parasitics and board effects are not captured in the ideal calculation.
 
 \section*{Conclusion}
 AI assistance reduces the time required to move from a measured antenna impedance to a candidate matching network and a Smith-chart plot from minutes or hours to seconds. The reflection coefficient, the normalized impedance, the L-section reactances, and the component values are ordinary arithmetic that a language model or a short numerical script performs reliably. The engineer retains responsibility for the quality of the measured data, the choice of topology, the practicality of the component values, and the final verification on a vector network analyzer. Used in that division of labor, the Smith chart and the language model together make impedance matching both faster and more thoroughly explored than either tool used alone.

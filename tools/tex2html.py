@@ -554,10 +554,33 @@ class Converter:
             self.table(inner)
         elif env == "description":
             self.description(inner)
+        elif env == "figure":
+            self.figure(inner)
         elif env == "thebibliography":
             self.bibliography(inner)
         else:
             raise ConversionError(f"unsupported environment {env}")
+
+    def figure(self, inner):
+        """Convert a figure environment to an HTML image with caption."""
+        if inner.lstrip().startswith("["):
+            _, i = read_group(inner, 0, "[", "]")
+            inner = inner[i:]
+        caption = ""
+        m = re.search(r"\\caption(?![a-zA-Z])", inner)
+        if m:
+            text, end = read_group(inner, m.end())
+            caption = self.inline(text).strip()
+            inner = inner[:m.start()] + inner[end:]
+        img = re.search(r"\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}", inner)
+        if not img:
+            raise ConversionError("figure with no includegraphics")
+        src = img.group(1).strip()
+        html_img = f'<figure><img src="{src}" alt="{caption or "figure"}" style="max-width:100%;height:auto;">'
+        if caption:
+            html_img += f'<figcaption>{caption}</figcaption>'
+        html_img += '</figure>'
+        self.out.append(html_img)
 
     def table(self, inner):
         """A floating table: its \\caption becomes the HTML caption of the tabular inside it."""
