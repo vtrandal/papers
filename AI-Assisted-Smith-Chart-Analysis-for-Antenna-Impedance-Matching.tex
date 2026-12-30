@@ -67,19 +67,19 @@ This paper is written for practitioners who already understand basic transmissio
 
 The voltage reflection coefficient looking into a load impedance $Z_L$ from a line of characteristic impedance $Z_0$ is
 $$
-Gamma = (Z_L - Z_0) / (Z_L + Z_0).
+\Gamma = \frac{Z_L - Z_0}{Z_L + Z_0}.
 $$
-When $Z_0 = 50$ ohms and the antenna impedance is written $Z_L = R + jX$, the real and imaginary parts of Gamma locate a single point on the Smith chart. The radial distance from the chart center is the magnitude of Gamma; the angle is the phase of Gamma. Voltage standing-wave ratio follows at once:
+When $Z_0 = 50\,\Omega$ and the antenna impedance is written $Z_L = R + jX$, the real and imaginary parts of $\Gamma$ locate a single point on the Smith chart. The radial distance from the chart center is the magnitude $|\Gamma|$; the angle is the phase of $\Gamma$. Voltage standing-wave ratio follows at once:
 $$
-VSWR = (1 + |Gamma|) / (1 - |Gamma|).
+\text{VSWR} = \frac{1 + |\Gamma|}{1 - |\Gamma|}.
 $$
 Normalized impedance
 $$
-z = Z_L / Z_0 = r + jx
+z = \frac{Z_L}{Z_0} = r + jx
 $$
 is the coordinate system in which the chart's constant-$r$ and constant-$x$ circles are drawn. A perfect match is the point $z = 1$ (the center). Any matching network is a path that moves the load point to that center.
 
-These four quantities---Gamma, VSWR, $z$, and the path of a candidate network---are the only numbers an AI assistant needs in order to generate a plot or to propose component values. Once they are known, the remainder of the design is ordinary arithmetic that a language model or a short numerical script can perform without error.
+These four quantities---$\Gamma$, VSWR, $z$, and the path of a candidate network---are the only numbers an AI assistant needs in order to generate a plot or to propose component values. Once they are known, the remainder of the design is ordinary arithmetic that a language model or a short numerical script can perform without error.
 
 \section{Matching-Network Synthesis}
 \label{sec:networks}
@@ -88,11 +88,11 @@ The simplest practical network is the L-section: one series reactance and one sh
 
 Given a target frequency $f$ and the two reactance values, the component values follow from the elementary relations
 $$
-L = X_L / (2 pi f), \qquad C = 1 / (2 pi f X_C).
+L = \frac{X_L}{2\pi f}, \qquad C = \frac{1}{2\pi f X_C}.
 $$
 An AI assistant can evaluate these expressions for any number of trial frequencies, can return the resulting quality factor of the network, and can warn when the required inductance or capacitance falls outside the range of ordinary chip components. It can also generate the Smith-chart trajectory that shows the intermediate impedance after the first element and the final match after the second.
 
-More elaborate topologies---pi or T networks, single-stub or double-stub tuners---are obtained by the same principle: each added element adds a degree of freedom that can be used to control bandwidth or to accommodate component constraints. The arithmetic grows longer; the conceptual step remains identical. Language models that have been shown a few worked examples reliably emit correct symbolic or numerical results for these networks, provided the load impedance and frequency are supplied unambiguously.
+More elaborate topologies---$\pi$ or T networks, single-stub or double-stub tuners---are obtained by the same principle: each added element adds a degree of freedom that can be used to control bandwidth or to accommodate component constraints. The arithmetic grows longer; the conceptual step remains identical. Language models that have been shown a few worked examples reliably emit correct symbolic or numerical results for these networks, provided the load impedance and frequency are supplied unambiguously.
 
 \section{Practical AI-Assisted Workflow}
 \label{sec:workflow}

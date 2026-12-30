@@ -314,17 +314,19 @@ class Converter:
             elif c == "'":
                 out.append("\u2019")
                 i += 1
-            elif s.startswith("$$", i):  # displayed equation
+            elif s.startswith("$$", i):  # displayed equation (pass through for MathJax)
                 stop = s.find("$$", i + 2)
                 if stop < 0:
                     raise ConversionError(f"unclosed $$ near: {s[i:i + 60]!r}")
-                out.append(f'<span class="dmath">{math_html(s[i + 2:stop])}</span>')
+                math = html.escape(s[i + 2:stop].strip(), quote=False)
+                out.append(f'<span class="dmath">$${math}$$</span>')
                 i = stop + 2
-            elif c == "$":  # inline mathematics
+            elif c == "$":  # inline mathematics (pass through for MathJax)
                 stop = s.find("$", i + 1)
                 if stop < 0:
                     raise ConversionError(f"unclosed $ near: {s[i:i + 60]!r}")
-                out.append(math_html(s[i + 1:stop]))
+                math = html.escape(s[i + 1:stop].strip(), quote=False)
+                out.append(f"${math}$")
                 i = stop + 1
             elif c.isspace():
                 while i < n and s[i].isspace():
@@ -782,7 +784,24 @@ class Converter:
         ]
         if abstract:
             head.append('<section class="abstract">\n' + self.resolve("\n".join(abstract)) + "\n</section>")
-        return "\n".join(head) + "\n\n" + ("" if self.no_contents else self.toc_html() + "\n\n") + content + "\n\n</article>\n</main>\n" + (LANDED_JS if self.highlight_targets else "") + "</body>\n</html>\n"
+        return "\n".join(head) + "\n\n" + ("" if self.no_contents else self.toc_html() + "\n\n") + content + "\n\n</article>\n</main>\n" + (LANDED_JS if self.highlight_targets else "") + MATHJAX_SCRIPT + "</body>\n</html>\n"
+
+
+MATHJAX_SCRIPT = """
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\\(", "\\)"]],
+    displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+"""
 
 
 def main():
@@ -798,7 +817,6 @@ def main():
     except ConversionError as e:
         sys.exit(f"tex2html: {e}")
     out.write_text(page, encoding="utf-8")
-    print(f"wrote {out} ({len(page):,} bytes)")
 
 
 if __name__ == "__main__":

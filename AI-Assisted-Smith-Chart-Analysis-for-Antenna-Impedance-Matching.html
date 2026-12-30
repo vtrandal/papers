@@ -116,24 +116,24 @@ ol.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0;
 
 <h2 id="reflection-coefficient-and-normalized-impedance"><span class="secnum">2</span> Reflection Coefficient and Normalized Impedance</h2>
 
-<p>The voltage reflection coefficient looking into a load impedance <i>Z</i>_<i>L</i> from a line of characteristic impedance <i>Z</i>_0 is <span class="dmath"><i>G</i><i>a</i><i>m</i><i>m</i><i>a</i> = (<i>Z</i>_<i>L</i> − <i>Z</i>_0)/(<i>Z</i>_<i>L</i>+<i>Z</i>_0).</span> When <i>Z</i>_0 = 50 ohms and the antenna impedance is written <i>Z</i>_<i>L</i> = <i>R</i>+<i>j</i><i>X</i>, the real and imaginary parts of Gamma locate a single point on the Smith chart. The radial distance from the chart center is the magnitude of Gamma; the angle is the phase of Gamma. Voltage standing-wave ratio follows at once: <span class="dmath"><i>V</i><i>S</i><i>W</i><i>R</i> = (1+|<i>G</i><i>a</i><i>m</i><i>m</i><i>a</i>|)/(1 − |<i>G</i><i>a</i><i>m</i><i>m</i><i>a</i>|).</span> Normalized impedance <span class="dmath"><i>z</i> = <i>Z</i>_<i>L</i>/<i>Z</i>_0 = <i>r</i>+<i>j</i><i>x</i></span> is the coordinate system in which the chart’s constant-<i>r</i> and constant-<i>x</i> circles are drawn. A perfect match is the point <i>z</i> = 1 (the center). Any matching network is a path that moves the load point to that center.</p>
+<p>The voltage reflection coefficient looking into a load impedance $Z_L$ from a line of characteristic impedance $Z_0$ is <span class="dmath">$$\Gamma = \frac{Z_L - Z_0}{Z_L + Z_0}.$$</span> When $Z_0 = 50\,\Omega$ and the antenna impedance is written $Z_L = R + jX$, the real and imaginary parts of $\Gamma$ locate a single point on the Smith chart. The radial distance from the chart center is the magnitude $|\Gamma|$; the angle is the phase of $\Gamma$. Voltage standing-wave ratio follows at once: <span class="dmath">$$\text{VSWR} = \frac{1 + |\Gamma|}{1 - |\Gamma|}.$$</span> Normalized impedance <span class="dmath">$$z = \frac{Z_L}{Z_0} = r + jx$$</span> is the coordinate system in which the chart’s constant-$r$ and constant-$x$ circles are drawn. A perfect match is the point $z = 1$ (the center). Any matching network is a path that moves the load point to that center.</p>
 
-<p>These four quantities—Gamma, VSWR, <i>z</i>, and the path of a candidate network—are the only numbers an AI assistant needs in order to generate a plot or to propose component values. Once they are known, the remainder of the design is ordinary arithmetic that a language model or a short numerical script can perform without error.</p>
+<p>These four quantities—$\Gamma$, VSWR, $z$, and the path of a candidate network—are the only numbers an AI assistant needs in order to generate a plot or to propose component values. Once they are known, the remainder of the design is ordinary arithmetic that a language model or a short numerical script can perform without error.</p>
 
 <h2 id="matching-network-synthesis"><span class="secnum">3</span> Matching-Network Synthesis</h2>
 
-<p>The simplest practical network is the L-section: one series reactance and one shunt reactance. For a load whose normalized resistance is greater than 1, the shunt element is placed across the load; for a normalized resistance less than 1, the series element is placed first. In either case the two reactances are uniquely determined by the requirement that the input impedance equal <i>Z</i>_0.</p>
+<p>The simplest practical network is the L-section: one series reactance and one shunt reactance. For a load whose normalized resistance is greater than 1, the shunt element is placed across the load; for a normalized resistance less than 1, the series element is placed first. In either case the two reactances are uniquely determined by the requirement that the input impedance equal $Z_0$.</p>
 
-<p>Given a target frequency <i>f</i> and the two reactance values, the component values follow from the elementary relations <span class="dmath"><i>L</i> = <i>X</i>_<i>L</i>/(2<i>p</i><i>i</i><i>f</i>),,<i>C</i> = 1/(2<i>p</i><i>i</i><i>f</i><i>X</i>_<i>C</i>).</span> An AI assistant can evaluate these expressions for any number of trial frequencies, can return the resulting quality factor of the network, and can warn when the required inductance or capacitance falls outside the range of ordinary chip components. It can also generate the Smith-chart trajectory that shows the intermediate impedance after the first element and the final match after the second.</p>
+<p>Given a target frequency $f$ and the two reactance values, the component values follow from the elementary relations <span class="dmath">$$L = \frac{X_L}{2\pi f}, \qquad C = \frac{1}{2\pi f X_C}.$$</span> An AI assistant can evaluate these expressions for any number of trial frequencies, can return the resulting quality factor of the network, and can warn when the required inductance or capacitance falls outside the range of ordinary chip components. It can also generate the Smith-chart trajectory that shows the intermediate impedance after the first element and the final match after the second.</p>
 
-<p>More elaborate topologies—pi or T networks, single-stub or double-stub tuners—are obtained by the same principle: each added element adds a degree of freedom that can be used to control bandwidth or to accommodate component constraints. The arithmetic grows longer; the conceptual step remains identical. Language models that have been shown a few worked examples reliably emit correct symbolic or numerical results for these networks, provided the load impedance and frequency are supplied unambiguously.</p>
+<p>More elaborate topologies—$\pi$ or T networks, single-stub or double-stub tuners—are obtained by the same principle: each added element adds a degree of freedom that can be used to control bandwidth or to accommodate component constraints. The arithmetic grows longer; the conceptual step remains identical. Language models that have been shown a few worked examples reliably emit correct symbolic or numerical results for these networks, provided the load impedance and frequency are supplied unambiguously.</p>
 
 <h2 id="practical-ai-assisted-workflow"><span class="secnum">4</span> Practical AI-Assisted Workflow</h2>
 
 <p>A complete cycle that uses AI assistance proceeds as follows.</p>
 
 <ol>
-<li>Measure the antenna impedance (or S11) on a vector network analyzer at the frequencies of interest. Record the complex value <i>Z</i>_<i>L</i> or the corresponding reflection coefficient.</li>
+<li>Measure the antenna impedance (or S11) on a vector network analyzer at the frequencies of interest. Record the complex value $Z_L$ or the corresponding reflection coefficient.</li>
 <li>Supply that value, the characteristic impedance, and the design frequency to the language model or to a short Python script that calls an RF library.</li>
 <li>Request an L-network (or a stated alternative topology). The model returns the series and shunt reactances, the component values, the predicted input VSWR, and, if asked, a Smith-chart plot of the trajectory.</li>
 <li>Inspect the component values for practicality. If a value is extreme, ask for a different topology or for a constrained optimization that keeps components inside a stated range.</li>
@@ -174,5 +174,19 @@ ol.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0;
 
 </article>
 </main>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\(", "\)"]],
+    displayMath: [["$$", "$$"], ["\[", "\]"]],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </body>
 </html>
