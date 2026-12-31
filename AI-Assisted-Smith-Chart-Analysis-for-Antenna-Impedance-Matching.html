@@ -102,6 +102,8 @@ ol.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0;
 </li>
 <li><a href="#worked-example-matching-a-2-4-ghz-chip-antenna"><span class="secnum">6</span> Worked Example: Matching a 2.4 GHz Chip Antenna</a>
 </li>
+<li><a href="#example-project-adalm-pluto-as-a-homemade-vna-and-radar"><span class="secnum">7</span> Example Project: ADALM-Pluto as a Homemade VNA and Radar</a>
+</li>
 <li><a href="#glossary">Glossary</a>
 </li>
 <li><a href="#references">References</a>
@@ -167,6 +169,14 @@ ol.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0;
 <figure><img src="figures/smith-chart-trajectory.jpg" alt="Smith-chart trajectory from the load $Z_L = 25 - j40~\Omega$ through the L-section to the 50 $\Omega$ match." style="max-width:100%;height:auto;"><figcaption>Smith-chart trajectory from the load $Z_L = 25 - j40~\Omega$ through the L-section to the 50 $\Omega$ match.</figcaption></figure>
 
 <p>The same arithmetic can be performed by an AI assistant or a short Python script in seconds; the engineer still verifies the finished network on a vector network analyzer because component parasitics and board effects are not captured in the ideal calculation.</p>
+
+<h2 id="example-project-adalm-pluto-as-a-homemade-vna-and-radar"><span class="secnum">7</span> Example Project: ADALM-Pluto as a Homemade VNA and Radar</h2>
+
+<p>A practical route to obtaining the measured antenna impedance that the preceding sections require is to construct a simple vector network analyzer from an Analog Devices ADALM-Pluto software-defined radio. The Pluto contains a coherent transmitter and receiver (325 MHz to 3.8 GHz, full duplex, complex I/Q samples). With the addition of a directional coupler or RF bridge, open/short/load standards, and a short Python script, the same hardware measures the complex reflection coefficient of an antenna and can therefore supply the $Z_L$ values used for Smith-chart matching.</p>
+
+<p>The measurement architecture is the laboratory counterpart of a radar. The Pluto’s transmitter launches a known stimulus; a directional coupler separates the reflected wave; the receiver records the complex ratio of reflected to incident voltage. That ratio is precisely $\Gamma$ (or $S_{11}$). Existing open-source projects already implement the sweep, the calibration, and the conversion to impedance or return-loss plots; dynamic range is modest compared with a commercial instrument, yet sufficient for verifying the L-section example of <span class="nw">Section <a href="#worked-example-matching-a-2-4-ghz-chip-antenna">6</a></span> and for learning the measurement principles.</p>
+
+<p>The identical Pluto, with the coupler replaced by a pair of antennas, becomes a simple radar. A continuous-wave tone yields Doppler (motion); a linear chirp yields range. Several published FMCW and Doppler examples demonstrate detection of nearby objects. In both roles the engineer still performs the final verification, but the Pluto supplies a low-cost, software-controlled source of the measured data that the AI-assisted matching workflow consumes.</p>
 
 <h2 id="conclusion">Conclusion</h2>
 
