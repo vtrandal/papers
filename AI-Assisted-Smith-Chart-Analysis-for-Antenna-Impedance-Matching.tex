@@ -160,6 +160,16 @@ On the Smith chart the load begins at the point $0.5 - j0.8$. The series inducto
 
 The same arithmetic can be performed by an AI assistant or a short Python script in seconds; the engineer still verifies the finished network on a vector network analyzer because component parasitics and board effects are not captured in the ideal calculation.
 
+
+\section{Example Project: ADALM-Pluto as a Homemade VNA and Radar}
+\label{sec:pluto}
+
+A practical route to obtaining the measured antenna impedance that the preceding sections require is to construct a simple vector network analyzer from an Analog Devices ADALM-Pluto software-defined radio. The Pluto contains a coherent transmitter and receiver (325 MHz to 3.8 GHz, full duplex, complex I/Q samples). With the addition of a directional coupler or RF bridge, open/short/load standards, and a short Python script, the same hardware measures the complex reflection coefficient of an antenna and can therefore supply the $Z_L$ values used for Smith-chart matching.
+
+The measurement architecture is the laboratory counterpart of a radar. The Pluto's transmitter launches a known stimulus; a directional coupler separates the reflected wave; the receiver records the complex ratio of reflected to incident voltage. That ratio is precisely $\Gamma$ (or $S_{11}$). Existing open-source projects already implement the sweep, the calibration, and the conversion to impedance or return-loss plots; dynamic range is modest compared with a commercial instrument, yet sufficient for verifying the L-section example of Section~\ref{sec:example} and for learning the measurement principles.
+
+The identical Pluto, with the coupler replaced by a pair of antennas, becomes a simple radar. A continuous-wave tone yields Doppler (motion); a linear chirp yields range. Several published FMCW and Doppler examples demonstrate detection of nearby objects. In both roles the engineer still performs the final verification, but the Pluto supplies a low-cost, software-controlled source of the measured data that the AI-assisted matching workflow consumes.
+
 \section*{Conclusion}
 AI assistance reduces the time required to move from a measured antenna impedance to a candidate matching network and a Smith-chart plot from minutes or hours to seconds. The reflection coefficient, the normalized impedance, the L-section reactances, and the component values are ordinary arithmetic that a language model or a short numerical script performs reliably. The engineer retains responsibility for the quality of the measured data, the choice of topology, the practicality of the component values, and the final verification on a vector network analyzer. Used in that division of labor, the Smith chart and the language model together make impedance matching both faster and more thoroughly explored than either tool used alone.
 
