@@ -183,7 +183,7 @@ ol.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0;
 
 <p>The measurement architecture is the laboratory counterpart of a radar. The Pluto’s transmitter launches a known stimulus; a directional coupler separates the reflected wave; the receiver records the complex ratio of reflected to incident voltage. That ratio is precisely $\Gamma$ (or $S_{11}$). Existing open-source projects already implement the sweep, the calibration, and the conversion to impedance or return-loss plots; dynamic range is modest compared with a commercial instrument, yet sufficient for verifying the L-section example of <span class="nw">Section <a href="#worked-example-matching-a-2-4-ghz-chip-antenna">6</a></span> and for learning the measurement principles.</p>
 
-<p>The identical Pluto, with the coupler replaced by a pair of antennas, becomes a simple radar. A continuous-wave tone yields Doppler (motion); a linear chirp yields range. Several published FMCW and Doppler examples demonstrate detection of nearby objects. In both roles the engineer still performs the final verification, but the Pluto supplies a low-cost, software-controlled source of the measured data that the AI-assisted matching workflow consumes.</p>
+<p>The same Pluto, with the coupler replaced by separate transmit and receive antennas, can also serve as a simple continuous-wave Doppler or FMCW radar, but its range resolution $\Delta R = c/(2B)$ is set by the chirp bandwidth $B$ that it can generate: the <span class="nw">20 MHz</span> of the stock AD9363 gives $\Delta R = <span class="nw">7.5$ m.</span> The standard way to build a useful radar around a Pluto is the Analog Devices CN0566 Phaser, in which an X-band front end operating from 10.0 to <span class="nw">10.5 GHz</span> generates the chirp and the Pluto digitizes only the <span class="nw">2.2 GHz</span> intermediate-frequency <span class="nw">output [<a href="#ref-cn0566">3</a>].</span></p>
 
 <h3 id="measuring-the-chip-antenna-with-an-adalm-pluto"><span class="secnum">7.1</span> Measuring the Chip Antenna with an ADALM-Pluto</h3>
 
@@ -215,6 +215,7 @@ ol.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0;
 <ol class="refs">
 <li id="ref-smith1939"><span class="nw">P. H.</span> Smith, “Transmission Line Calculator,” <em>Electronics</em>, <span class="nw">vol. 12,</span> <span class="nw">pp. 29–31,</span> <span class="nw">Jan. 1939.</span></li>
 <li id="ref-pozar2011"><span class="nw">D. M.</span> Pozar, <em>Microwave Engineering</em>, <span class="nw">4th ed.</span> Hoboken, NJ: Wiley, 2011.</li>
+<li id="ref-cn0566">Analog Devices, “CN0566: Phased Array (Phaser) Development Platform,” Circuits from the Lab reference design. <a href="https://www.analog.com/cn0566">https://www.analog.com/cn0566</a></li>
 </ol>
 
 </article>
